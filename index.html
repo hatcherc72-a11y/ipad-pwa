@@ -1,926 +1,882 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#2c5e7a" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Sudoku pour mon amour" />
+  <meta name="theme-color" content="#2b6cb0" />
+  <title>Sudoku pour mon amour</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" href="./icon-180.png" />
-  <title>Sudoku pour mon amour</title>
   <style>
     :root {
-      --glass: rgba(255, 255, 255, 0.72);
-      --glass-hover: rgba(255, 255, 255, 0.9);
-      --glass-active: rgba(210, 226, 240, 0.85);
-      --ink: #111827;
-      --border: rgba(255, 255, 255, 0.85);
-      --grid-bg: #aeb7c4;
-      --grid-alt: #97a3b3;
-      --hilite-green: #229944;
-      --hilite-purple: #8e24aa;
-      --hilite-yellow: #fff176;
+      --ink: #f8fafc;
+      --panel-bg: rgba(212, 218, 226, 0.94);
+      --panel-border: #111111;
+      --cell-given: #0f172a;
+      --cell-user: #1d4ed8;
+      --cell-error: #dc2626;
+      --cell-highlight: rgba(59, 130, 246, 0.22);
+      --cell-selected: rgba(37, 99, 235, 0.36);
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
 
     html, body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  color: var(--ink);
-  background-color: #2b6cb0;
-}
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background-color: #2b6cb0;
+    }
 
-#bg-photo {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 0;
-  pointer-events: none;
-}
+    #bg-photo {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      pointer-events: none;
+    }
 
-.screen {
-  z-index: 1;
-}
+    .bg-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(15, 23, 42, 0.24) 0%,
+        rgba(15, 23, 42, 0.08) 50%,
+        rgba(15, 23, 42, 0.34) 100%
+      );
+    }
 
     .screen {
       display: none;
       width: 100%;
       height: 100%;
-      padding: env(safe-area-inset-top, 10px) 14px env(safe-area-inset-bottom, 10px);
+      padding: env(safe-area-inset-top, 10px) 18px env(safe-area-inset-bottom, 10px);
       flex-direction: column;
+      align-items: center;
       justify-content: space-between;
       position: relative;
-    }
-    .screen.active { display: flex;
-                   padding: env(safe-area-inset-top, 6px) 8px env(safe-area-inset-bottom, 6px}
-
-    .title-banner {
-      text-align: center;
-      font-size: clamp(28px, 4.4vw, 48px);
-      font-weight: 800;
-      color: #e53935;
-      letter-spacing: 0.5px;
-      -webkit-text-stroke: 1.5px #111;
-      text-shadow: 0 2px 0 #111, 0 4px 10px rgba(0, 0, 0, 0.45);
-      margin: 2px 0 6px;
+      z-index: 1;
     }
 
-    .pill {
-      background: linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(215,224,234,0.72) 100%);
-      border: 1.5px solid var(--border);
-      border-radius: 999px;
-      padding: 8px 18px;
-      font-size: 16px;
-      font-weight: 600;
-      color: #111;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.9);
-      cursor: pointer;
-      text-align: left;
-    }
-    .pill:active { transform: scale(0.98); background: var(--glass-active); }
-    .pill.muted { opacity: 0.65; }
-
-    /* Main Menu */
-    .menu-body {
-      flex: 1;
+    .screen.active {
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+    }
+
+    .ad-slot {
+      width: min(728px, 92vw);
+      height: 58px;
+      flex: 0 0 58px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.74);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: rgba(255, 255, 255, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      backdrop-filter: blur(6px);
+    }
+
+    /* Main Menu — original iPad framing */
+    #screen-menu {
+      align-items: stretch;
+    }
+
+    #screen-menu .ad-slot {
+      align-self: center;
+    }
+
+    .menu-hero {
+      width: 100%;
+      text-align: center;
+      padding: 14px 16px 4px;
+    }
+
+    .menu-title {
+      margin: 0;
+      font-size: clamp(34px, 5.2vw, 58px);
+      font-weight: 800;
+      color: #c81e1e;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6), 0 0 3px rgba(255, 255, 255, 0.9);
+      letter-spacing: 0.01em;
+    }
+
+    .menu-subtitle {
+      margin: 4px 0 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: #f8fafc;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+    }
+
+    .menu-stage {
+      flex: 1 1 auto;
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 32px;
+      padding: 8px clamp(16px, 5vw, 68px);
       min-height: 0;
     }
-    .menu-list {
+
+    .menu-actions {
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      width: min(300px, 42vw);
-      overflow-y: auto;
-    }
-    .menu-bottom-row {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      margin: 8px 0 6px;
-      flex-wrap: wrap;
-    }
-    .menu-bottom-row .pill { min-width: 118px; text-align: center; }
-
-    /* Two-column drawers (Difficulties / Styles) */
-    .drawer-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(150px, 240px));
-      gap: 9px 18px;
-      align-content: start;
-      margin-top: 8px;
-    }
-    .drawer-grid .pill small {
-      display: block;
-      font-size: 11px;
-      font-weight: 400;
-      color: #374151;
-      margin-top: 1px;
+      gap: 12px;
+      width: clamp(240px, 30vw, 310px);
+      flex: 0 0 auto;
     }
 
-    /* Ad Slots */
-    .ad-slot {
+    .btn-primary, .btn-secondary {
       width: 100%;
-      max-width: none'
-      height: 54px;
+      border: 2px solid rgba(15, 23, 42, 0.9);
+      border-radius: 10px;
+      padding: 14px 20px;
+      font-size: 18px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.36);
+      transition: transform 0.08s ease;
+    }
+
+    .btn-primary:active, .btn-secondary:active, .diff-btn:active, .num-btn:active, .tool-btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: #c81e1e;
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: rgba(241, 245, 249, 0.9);
+      color: #0f172a;
+      backdrop-filter: blur(6px);
+    }
+
+    .drawer {
+      background: rgba(241, 245, 249, 0.94);
+      color: #0f172a;
+      border: 2px solid #0f172a;
+      border-radius: 12px;
+      padding: 18px 20px;
+      width: clamp(250px, 32vw, 340px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(8px);
+    }
+
+    .drawer h3 {
+      margin: 0 0 12px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .diff-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .diff-btn {
+      padding: 12px 14px;
+      border-radius: 9px;
+      border: 1.5px solid #334155;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     /* Game Screen */
+    .game-topbar {
+      width: min(940px, 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 6px;
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    }
+
+    .topbar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .status-pill {
+      background: rgba(15, 23, 42, 0.78);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
     .game-layout {
-      flex: 1;
+      flex: 1 1 auto;
       width: 100%;
       display: flex;
-      align-items: stretch;
+      align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 14px;
       min-height: 0;
-      margin-top: 4px;
+      margin-top: 6px;
     }
+
     .board-panel {
-      flex: 1 1 auto;
-      width: auto;
-      height: 100%
-      max-width: none;
-      aspect-ratio: auto;
+      flex: 0 0 auto;
+      width: min(62vw, 660px);
+      height: min(74vh, 660px);
+      background: var(--panel-bg);
+      border: 3px solid var(--panel-border);
+      border-radius: 8px;
       padding: 6px;
-    }
-    .board-meta {
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
       display: flex;
-      justify-content: space-between;
-      font-size: clamp(16px, 2.2vw, 24px);
-      font-weight: 600;
-      padding: 2px 8px 6px;
-      color: #111;
+      flex-direction: column;
     }
-    .grid {
+
+    .board-grid {
       flex: 1;
       display: grid;
       grid-template-columns: repeat(9, 1fr);
       grid-template-rows: repeat(9, 1fr);
-      border: 3px solid #111;
-      background: #111;
-      gap: 1px;
+      border: 2px solid #0f172a;
+      background: #ffffff;
     }
+
     .cell {
-      position: relative;
-      background: var(--grid-bg);
+      border: 0.5px solid #94a3b8;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: clamp(18px, 3.2vw, 38px);
-      font-weight: 500;
-      color: #fff;
+      font-size: clamp(18px, 3.2vw, 34px);
+      font-weight: 700;
+      color: var(--cell-user);
       cursor: pointer;
+      position: relative;
     }
-    .cell.alt { background: var(--grid-alt); }
-    .cell.given { color: #f8fafc; font-weight: 600; }
-    .cell.user-val { color: #fef08a; font-weight: 700; }
-    .cell.selected { outline: 3px solid #ffffff; outline-offset: -3px; z-index: 2; }
-    .cell.hl-green { background: var(--hilite-green) !important; }
-    .cell.hl-purple { background: var(--hilite-purple) !important; }
-    .cell.hl-yellow { background: var(--hilite-yellow) !important; color: #111 !important; }
-    .cell.conflict { box-shadow: inset 0 0 0 3px #ef4444; }
-    .cell.b-right { border-right: 2.5px solid #111; }
-    .cell.b-bottom { border-bottom: 2.5px solid #111; }
 
-    .notes {
+    .cell.given {
+      color: var(--cell-given);
+      background: rgba(226, 232, 240, 0.55);
+    }
+
+    .cell.related {
+      background: var(--cell-highlight);
+    }
+
+    .cell.selected {
+      background: var(--cell-selected);
+      outline: 2px solid #1d4ed8;
+      outline-offset: -2px;
+    }
+
+    .cell.error {
+      color: var(--cell-error);
+      background: rgba(220, 38, 38, 0.14);
+    }
+
+    .cell.box-right { border-right: 2.5px solid #0f172a; }
+    .cell.box-bottom { border-bottom: 2.5px solid #0f172a; }
+
+    .notes-grid {
       width: 100%;
       height: 100%;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       grid-template-rows: repeat(3, 1fr);
-      font-size: clamp(8px, 1.05vw, 12px);
+      font-size: clamp(8px, 1.1vw, 12px);
+      font-weight: 600;
+      color: #334155;
       line-height: 1;
-      color: #111827;
-      font-weight: 700;
       padding: 1px;
     }
-    .notes span { display: flex; align-items: center; justify-content: center; }
 
-    /* Right Keypad */
-    .keypad {
-      flex: 0 0 clamp(175px, 24vw, 260px);
-    }
-    .keypad-title {
-      text-align: center;
-      font-family: Georgia, "Times New Roman", serif;
-      font-style: italic;
-      font-weight: 800;
-      font-size: clamp(18px, 2.3vw, 26px);
-      color: #b91c1c;
-      text-shadow: 0 1px 0 rgba(255,255,255,0.7);
-    }
-    .pad-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-    }
-    .key-btn {
-      height: clamp(36px, 5.2vh, 52px);
-      border-radius: 14px;
-      border: 2px solid #111;
-      background: linear-gradient(180deg, #ffffff 0%, #d4d4d8 100%);
-      font-size: 16px;
-      font-weight: 700;
-      color: #111;
-      cursor: pointer;
+    .notes-grid span {
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .key-btn.active { background: #16a34a; color: #fff; }
-    .key-btn.disabled { opacity: 0.45; pointer-events: none; }
-    .swatch {
-      width: 22px;
-      height: 16px;
-      border-radius: 3px;
-      border: 1.5px solid #111;
-    }
 
-    /* Learn / Modal Overlay */
-    .overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.78);
-      z-index: 20;
-      padding: 20px;
-      align-items: center;
-      justify-content: center;
-    }
-    .overlay.open { display: flex; }
-    .modal {
-      width: min(720px, 94vw);
-      max-height: 86vh;
-      background: #f8fafc;
-      border-radius: 14px;
-      border: 2px solid #111;
+    .keypad {
+      flex: 0 0 clamp(170px, 22vw, 230px);
+      height: min(74vh, 660px);
       display: flex;
       flex-direction: column;
-      overflow: hidden;
+      gap: 10px;
     }
-    .modal-head {
+
+    .numpad {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .num-btn {
+      border: 2px solid #0f172a;
+      border-radius: 10px;
+      background: rgba(248, 250, 252, 0.95);
+      color: #0f172a;
+      font-size: clamp(20px, 2.8vw, 30px);
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .tool-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .tool-btn {
+      border: 1.5px solid #0f172a;
+      border-radius: 8px;
+      background: rgba(226, 232, 240, 0.95);
+      color: #0f172a;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 6px;
+      cursor: pointer;
+    }
+
+    .tool-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.65);
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: min(520px, 94vw);
+      max-height: 82vh;
+      overflow-y: auto;
+      background: #f8fafc;
+      color: #0f172a;
+      border: 2px solid #0f172a;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-card h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+    }
+
+    .modal-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 16px;
-      background: #e2e8f0;
-      border-bottom: 1px solid #cbd5e1;
-      font-weight: 700;
-    }
-    .modal-body {
-      padding: 14px 16px;
-      overflow-y: auto;
-      font-size: 15px;
-      line-height: 1.45;
-    }
-    .learn-item {
-      padding: 10px 4px;
+      padding: 8px 0;
       border-bottom: 1px solid #e2e8f0;
-      cursor: pointer;
+      font-size: 15px;
     }
-    .learn-item:hover { background: #eff6ff; }
+
+    @media (orientation: portrait) {
+      .menu-stage {
+        flex-direction: column;
+        justify-content: center;
+        padding: 12px 16px;
+      }
+      .menu-actions {
+        width: min(360px, 90vw);
+      }
+      .btn-primary, .btn-secondary {
+        text-align: center;
+      }
+      .drawer {
+        width: min(360px, 90vw);
+      }
+      .game-layout {
+        flex-direction: column;
+      }
+      .board-panel {
+        width: min(92vw, 560px);
+        height: min(92vw, 560px);
+      }
+      .keypad {
+        width: min(92vw, 560px);
+        height: auto;
+        flex: 0 0 auto;
+      }
+      .numpad {
+        grid-template-columns: repeat(9, 1fr);
+        flex: none;
+      }
+    }
   </style>
 </head>
 <body>
-  <img id="bg-photo" src="./bg_coast.jpg" alt=""/>
+  <img id="bg-photo" src="./bg_coast.jpg" alt="" onerror="this.style.display='none'" />
+  <div class="bg-scrim"></div>
 
   <!-- MAIN MENU -->
   <section id="screen-menu" class="screen active">
-    <div class="title-banner">Sudoku pour mon amour</div>
-    <div class="menu-body">
-      <div class="menu-list">
-        <button class="pill" data-action="today">All of Today's Games</button>
-        <button class="pill" data-action="today-one">Today's…</button>
-        <button class="pill" data-nav="screen-diff">All Difficulties</button>
-        <button class="pill" data-diff="Difficult">Another Difficult</button>
-        <button class="pill" data-style="Wild &amp; Weird">Wild Card Games</button>
-        <button class="pill" data-action="saved">Saved Games</button>
-        <button class="pill" data-nav="screen-styles">Styles of Play</button>
-        <button class="pill" data-action="enter">Scan From Camera</button>
-        <button class="pill" data-action="enter">Enter Puzzle</button>
-        <button class="pill" data-action="enter">From Photo Library</button>
+    <div class="ad-slot">Ad Slot — Top Banner (Offline Placeholder)</div>
+
+    <div class="menu-hero">
+      <h1 class="menu-title">Sudoku pour mon amour</h1>
+      <p class="menu-subtitle">Offline Coastal Edition</p>
+    </div>
+
+    <div class="menu-stage">
+      <div class="menu-actions">
+        <button id="btn-continue" class="btn-primary" style="display:none;">Continue Game</button>
+        <button id="btn-toggle-diff" class="btn-primary">New Game</button>
+        <button id="btn-learn" class="btn-secondary">How to Play</button>
+        <button id="btn-stats" class="btn-secondary">Stats</button>
+        <button id="btn-settings" class="btn-secondary">Settings</button>
       </div>
-      <div>
-        <div class="menu-bottom-row">
-          <button class="pill" data-action="learn">Learn</button>
-          <button class="pill" data-action="stats">Statistics</button>
-          <button class="pill" data-action="settings">Settings</button>
-          <button class="pill" data-action="feedback">Feedback</button>
+
+      <div id="diff-drawer" class="drawer" style="display:none;">
+        <h3>Select Difficulty</h3>
+        <div class="diff-grid">
+          <button class="diff-btn" data-diff="Easy">Easy</button>
+          <button class="diff-btn" data-diff="Medium">Medium</button>
+          <button class="diff-btn" data-diff="Hard">Hard</button>
+          <button class="diff-btn" data-diff="Expert">Expert</button>
         </div>
-        <div class="ad-slot" id="ad-menu-slot">Ad Slot — Menu Banner (Connect AdSense / AdMob Web Bridge)</div>
       </div>
     </div>
-  </section>
 
-  <!-- ALL DIFFICULTIES -->
-  <section id="screen-diff" class="screen">
-    <div class="title-banner">Sudoku pour mon amour</div>
-    <div class="drawer-grid" id="diff-grid"></div>
-    <div class="ad-slot">Ad Slot — Difficulty Picker Banner</div>
-  </section>
-
-  <!-- STYLES OF PLAY -->
-  <section id="screen-styles" class="screen">
-    <div class="title-banner">Sudoku pour mon amour</div>
-    <div class="drawer-grid" id="styles-grid"></div>
-    <div class="ad-slot">Ad Slot — Styles of Play Banner</div>
+    <div class="ad-slot">Ad Slot — Bottom Banner (Offline Placeholder)</div>
   </section>
 
   <!-- GAME SCREEN -->
   <section id="screen-game" class="screen">
-    <div class="ad-slot" id="ad-game-slot">Ad Slot — Top Game Banner</div>
+    <div class="ad-slot">Ad Slot — Game Banner (Offline Placeholder)</div>
+
+    <div class="game-topbar">
+      <div class="topbar-group">
+        <button id="btn-menu" class="icon-btn">Menu</button>
+        <span id="label-diff" class="status-pill">Easy</span>
+        <span id="label-mistakes" class="status-pill">Mistakes: 0/3</span>
+      </div>
+      <div class="topbar-group">
+        <span id="label-timer" class="status-pill">00:00</span>
+        <button id="btn-new-board" class="icon-btn">New</button>
+      </div>
+    </div>
+
     <div class="game-layout">
       <div class="board-panel">
-        <div class="board-meta">
-          <span id="game-diff">Difficult</span>
-          <span id="game-timer">Time: 0:00</span>
-        </div>
-        <div class="grid" id="sudoku-grid"></div>
+        <div id="board-grid" class="board-grid" role="grid" aria-label="Sudoku board"></div>
       </div>
 
-      <aside class="keypad">
-        <div class="keypad-title">Sudoku pour mon amour</div>
-        <div class="pad-grid" id="digit-pad"></div>
-        <div class="pad-grid" id="color-pad"></div>
-        <div class="pad-grid">
-          <button class="key-btn" id="btn-pencil">Pencil</button>
-          <button class="key-btn" id="btn-mode">Digits</button>
-          <button class="key-btn" id="btn-undo">Undo</button>
-          <button class="key-btn" id="btn-hint">Hint</button>
-          <button class="key-btn disabled" id="btn-redo">Redo</button>
-          <button class="key-btn" id="btn-menu">Menu</button>
+      <div class="keypad">
+        <div class="tool-row">
+          <button id="btn-notes" class="tool-btn">Notes</button>
+          <button id="btn-erase" class="tool-btn">Erase</button>
+          <button id="btn-hint" class="tool-btn">Hint</button>
         </div>
-      </aside>
+        <div id="numpad" class="numpad"></div>
+      </div>
     </div>
   </section>
 
-  <!-- MODAL (Learn / Stats / Settings / Enter Puzzle / Saved) -->
-  <div class="overlay" id="overlay">
-    <div class="modal">
-      <div class="modal-head">
-        <span id="modal-title">Info</span>
-        <button class="pill" id="modal-close" style="padding:4px 12px;font-size:13px;">Close</button>
+  <!-- MODAL -->
+  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2 id="modal-title">Title</h2>
+      <div id="modal-body"></div>
+      <div style="margin-top: 14px; text-align: right;">
+        <button id="btn-modal-close" class="btn-primary" style="width:auto; text-align:center; padding: 9px 18px; font-size: 15px;">Close</button>
       </div>
-      <div class="modal-body" id="modal-body"></div>
     </div>
   </div>
 
   <script>
-    const DIFFS = [
-      ["1st Lesson", 52], ["Intricate", 28],
-      ["2nd Lesson", 48], ["Difficult", 26],
-      ["3rd Lesson", 44], ["Annoying", 25],
-      ["Easiest", 42],   ["Devious", 24],
-      ["Easy as Pie", 39],["Fiendish", 23],
-      ["Picnic", 36],     ["Diabolical", 22],
-      ["Simple", 34],     ["Nightmare", 21],
-      ["Mild", 32],       ["Maelstrom", 20],
-      ["Moderate", 30],   ["Cancel", null]
-    ];
-
-    const STYLES = [
-      ["Stroll in the Park", "Automatic pencil marks make it easy"],
-      ["Only the Hard Moves", "Autofill single pencil marks"],
-      ["Classic", "Basic assistance"],
-      ["The Patterns Game", "Watch for patterns in the highlighting"],
-      ["Kill the Clock", "No clock and hints are free free free"],
-      ["Beyond Classic", "Tricky puzzles with manual pencil marks"],
-      ["Wild & Weird", "Colors and fonts change unpredictably"],
-      ["It's All Mental", "Pencil marks are only in your mind"],
-      ["Pencil and Paper", "No assistance of any kind allowed"],
-      ["Cancel", null]
-    ];
-
-    const LEARN_TOPICS = [
-      ["Naked Single", "A cell where only one candidate digit can legally fit."],
-      ["Locked Candidates (pointing)", "Candidates in a box restricted to one row or column eliminate that digit elsewhere in the line."],
-      ["Locked Candidates (claiming)", "Candidates in a line restricted to one box eliminate that digit elsewhere in the box."],
-      ["Naked Pair", "Two cells in a unit sharing the exact same two candidates eliminate those digits from other cells in the unit."],
-      ["Naked Triple", "Three cells whose combined candidates form a set of three eliminate those digits elsewhere in the unit."],
-      ["Naked Quad", "Four cells forming a closed set of four candidates in a unit."],
-      ["Unique Rectangle (type 1)", "Avoids deadly patterns across two boxes by eliminating bivalue candidates in the corner."],
-      ["Unique Rectangle (type 2)", "Eliminates an extra candidate appearing in two corners of a UR floor."],
-      ["Unique Rectangle (type 3)", "Uses a locked subset in the extra floor cells."],
-      ["Unique Rectangle (type 4)", "Eliminates a candidate locked to a UR roof."],
-      ["BUG+1", "Bivalue Universal Grave with one tri-value cell; its digit appearing three times in a unit is forced."],
-      ["Hidden Pair", "Two digits appearing only in two cells of a unit can be locked there."],
-      ["Hidden Triple", "Three digits restricted to three cells of a unit."],
-      ["Hidden Quad", "Four digits restricted to four cells of a unit."],
-      ["Remote Pair", "Chained bivalue cells alternating two digits to eliminate peers."],
-      ["X-Wing", "A candidate appearing in two cells of two rows aligned in the same two columns eliminates it elsewhere in those columns."]
-    ];
-
-    const COLORS = [
-      ["purple", "#8e24aa"],
-      ["green", "#229944"],
-      ["pink", "#ec4899"],
-      ["blue", "#3b82f6"],
-      ["rose", "#f43f5e"],
-      ["lavender", "#a855f7"]
-    ];
-
     const STORAGE_KEY = "spma_state_v1";
     const STATS_KEY = "spma_stats_v1";
 
+    const BASE_SOLUTION = [
+      5,3,4,6,7,8,9,1,2,
+      6,7,2,1,9,5,3,4,8,
+      1,9,8,3,4,2,5,6,7,
+      8,5,9,7,6,1,4,2,3,
+      4,2,6,8,5,3,7,9,1,
+      7,1,3,9,2,4,8,5,6,
+      9,6,1,5,3,7,2,8,4,
+      2,8,7,4,1,9,6,3,5,
+      3,4,5,2,8,6,1,7,9
+    ];
+
+    const CLUE_COUNTS = { Easy: 42, Medium: 34, Hard: 28, Expert: 24 };
+
     let state = {
-      difficulty: "Difficult",
-      style: "Classic",
-      solution: [],
+      difficulty: "Easy",
+      solution: [...BASE_SOLUTION],
       givens: [],
       board: Array(81).fill(0),
       notes: Array.from({ length: 81 }, () => []),
-      cellColor: Array(81).fill(null),
       selected: 0,
-      pencil: false,
-      keypadMode: "digits", // digits | colors
-      activeColor: "green",
-      elapsed: 0,
-      history: [],
-      redoStack: []
+      notesMode: false,
+      mistakes: 0,
+      seconds: 0,
+      completed: false,
+      settings: { highlightPeers: true, highlightErrors: true }
     };
 
+    let stats = { played: 0, won: 0, bestTimes: {} };
     let timerId = null;
 
-    function baseSolution() {
-      const base = Array(81).fill(0);
+    const $ = (id) => document.getElementById(id);
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function generatePuzzle(difficulty) {
+      const digitMap = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+      const rowOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8].sort((a, b) => {
+        const ba = Math.floor(a / 3), bb = Math.floor(b / 3);
+        return ba !== bb ? ba - bb : Math.random() - 0.5;
+      });
+      const colOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8].sort((a, b) => {
+        const ba = Math.floor(a / 3), bb = Math.floor(b / 3);
+        return ba !== bb ? ba - bb : Math.random() - 0.5;
+      });
+
+      const solution = Array(81).fill(0);
       for (let r = 0; r < 9; r++) {
         for (let c = 0; c < 9; c++) {
-          base[r * 9 + c] = ((r * 3 + Math.floor(r / 3) + c) % 9) + 1;
-        }
-      }
-      // Shuffle rows/cols within bands & digit map for variety
-      const map = [1,2,3,4,5,6,7,8,9].sort(() => Math.random() - 0.5);
-      const bandOrder = [0,1,2].sort(() => Math.random() - 0.5);
-      const rowOrder = [];
-      bandOrder.forEach(b => [0,1,2].sort(() => Math.random() - 0.5).forEach(r => rowOrder.push(b * 3 + r)));
-      const colOrder = [];
-      [0,1,2].sort(() => Math.random() - 0.5).forEach(b => [0,1,2].sort(() => Math.random() - 0.5).forEach(c => colOrder.push(b * 3 + c)));
-      return rowOrder.flatMap(r => colOrder.map(c => map[base[r * 9 + c] - 1]));
-    }
-
-    function newPuzzle(diffName = "Difficult", styleName = state.style) {
-      const entry = DIFFS.find(([name]) => name === diffName);
-      const clues = entry && entry[1] ? entry[1] : 26;
-      const sol = baseSolution();
-      const indices = [...Array(81).keys()].sort(() => Math.random() - 0.5);
-      const givenSet = new Set(indices.slice(0, clues));
-      const givens = sol.map((v, i) => (givenSet.has(i) ? v : 0));
-      const notes = Array.from({ length: 81 }, () => []);
-
-      if (styleName === "Stroll in the Park") {
-        for (let i = 0; i < 81; i++) {
-          if (givens[i]) continue;
-          const r = Math.floor(i / 9), c = i % 9;
-          for (let d = 1; d <= 9; d++) {
-            const ok = !rowHas(sol, r, d) && !colHas(sol, c, d);
-            if (ok && Math.random() < 0.35) notes[i].push(d);
-          }
-          notes[i] = [sol[i]];
+          const val = BASE_SOLUTION[rowOrder[r] * 9 + colOrder[c]];
+          solution[r * 9 + c] = digitMap[val - 1];
         }
       }
 
-      state = {
-        difficulty: diffName,
-        style: styleName,
-        solution: sol,
-        givens,
-        board: [...givens],
-        notes,
-        cellColor: Array(81).fill(null),
-        selected: 0,
-        pencil: false,
-        keypadMode: "digits",
-        activeColor: "green",
-        elapsed: 0,
-        history: [],
-        redoStack: []
-      };
-      saveState();
-      showScreen("screen-game");
-      renderGame();
-      startTimer();
-    }
+      const indices = shuffle([...Array(81).keys()]);
+      const clueCount = CLUE_COUNTS[difficulty] || 36;
+      const givenSet = new Set(indices.slice(0, clueCount));
+      const board = solution.map((v, i) => (givenSet.has(i) ? v : 0));
 
-    function rowHas(arr, r, d) {
-      for (let c = 0; c < 9; c++) if (arr[r * 9 + c] === d) return true;
-      return false;
-    }
-    function colHas(arr, c, d) {
-      for (let r = 0; r < 9; r++) if (arr[r * 9 + c] === d) return true;
-      return false;
+      return { solution, givens: [...givenSet], board };
     }
 
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) state = { ...state, ...JSON.parse(raw) };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        localStorage.setItem(STATS_KEY, JSON.stringify(stats));
       } catch {}
     }
 
-    function recordStat(field) {
-      const stats = JSON.parse(localStorage.getItem(STATS_KEY) || '{"started":0,"completed":0,"hints":0}');
-      stats[field] = (stats[field] || 0) + 1;
-      localStorage.setItem(STATS_KEY, JSON.stringify(stats));
+    function loadSaved() {
+      try {
+        const s = JSON.parse(localStorage.getItem(STATS_KEY) || "null");
+        if (s && typeof s === "object") stats = { ...stats, ...s };
+        const st = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (st && Array.isArray(st.board) && st.board.length === 81) {
+          state = { ...state, ...st };
+          $("btn-continue").style.display = state.completed ? "none" : "block";
+        }
+      } catch {}
     }
 
-    function showScreen(id) {
-      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
-      document.getElementById(id).classList.add("active");
-      if (id !== "screen-game") stopTimer();
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function showScreen(name) {
+      $("screen-menu").classList.toggle("active", name === "menu");
+      $("screen-game").classList.toggle("active", name === "game");
+      if (name === "game") startTimer();
+      else stopTimer();
     }
 
     function startTimer() {
       stopTimer();
-      if (state.style === "Kill the Clock") {
-        document.getElementById("game-timer").textContent = "Time: ∞";
-        return;
-      }
       timerId = setInterval(() => {
-        state.elapsed += 1;
-        updateTimerLabel();
-        if (state.elapsed % 5 === 0) saveState();
+        if (!state.completed) {
+          state.seconds += 1;
+          $("label-timer").textContent = formatTime(state.seconds);
+        }
       }, 1000);
-      updateTimerLabel();
     }
 
     function stopTimer() {
-      if (timerId) { clearInterval(timerId); timerId = null; }
-    }
-
-    function updateTimerLabel() {
-      const m = Math.floor(state.elapsed / 60);
-      const s = String(state.elapsed % 60).padStart(2, "0");
-      document.getElementById("game-timer").textContent = `Time: ${m}:${s}`;
-    }
-
-    function pushHistory() {
-      state.history.push({
-        board: [...state.board],
-        notes: state.notes.map(n => [...n]),
-        cellColor: [...state.cellColor]
-      });
-      state.redoStack = [];
-    }
-
-    function renderDrawers() {
-      const diffGrid = document.getElementById("diff-grid");
-      diffGrid.innerHTML = "";
-      DIFFS.forEach(([label, clues]) => {
-        const b = document.createElement("button");
-        b.className = "pill";
-        b.textContent = label;
-        b.onclick = () => clues ? (recordStat("started"), newPuzzle(label)) : showScreen("screen-menu");
-        diffGrid.appendChild(b);
-      });
-
-      const stylesGrid = document.getElementById("styles-grid");
-      stylesGrid.innerHTML = "";
-      STYLES.forEach(([label, desc]) => {
-        const b = document.createElement("button");
-        b.className = "pill";
-        b.innerHTML = desc ? `${label}<small>${desc}</small>` : label;
-        b.onclick = () => desc ? (recordStat("started"), newPuzzle(state.difficulty, label)) : showScreen("screen-menu");
-        stylesGrid.appendChild(b);
-      });
-    }
-
-    function renderKeypad() {
-      const dPad = document.getElementById("digit-pad");
-      dPad.innerHTML = "";
-      for (let d = 1; d <= 9; d++) {
-        const btn = document.createElement("button");
-        btn.className = "key-btn";
-        btn.textContent = d;
-        btn.onclick = () => handleDigit(d);
-        dPad.appendChild(btn);
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
       }
-
-      const cPad = document.getElementById("color-pad");
-      cPad.innerHTML = "";
-      COLORS.forEach(([name, hex]) => {
-        const btn = document.createElement("button");
-        btn.className = "key-btn" + (state.activeColor === name ? " active" : "");
-        btn.innerHTML = `<span class="swatch" style="background:${hex}"></span>`;
-        btn.onclick = () => {
-          state.activeColor = name;
-          if (state.selected != null) {
-            pushHistory();
-            state.cellColor[state.selected] = state.cellColor[state.selected] === name ? null : name;
-            saveState();
-            renderGame();
-          }
-        };
-        cPad.appendChild(btn);
-      });
-
-      const clearColorBtn = document.createElement("button");
-      clearColorBtn.className = "key-btn";
-      clearColorBtn.textContent = "_";
-      clearColorBtn.onclick = () => {
-        pushHistory();
-        state.cellColor[state.selected] = null;
-        saveState();
-        renderGame();
-      };
-      cPad.appendChild(clearColorBtn);
-
-      const eraseBtn = document.createElement("button");
-      eraseBtn.className = "key-btn";
-      eraseBtn.textContent = "X";
-      eraseBtn.onclick = () => handleErase();
-      cPad.appendChild(eraseBtn);
-
-      const pencilBtn = document.getElementById("btn-pencil");
-      pencilBtn.classList.toggle("active", state.pencil);
-      document.getElementById("btn-mode").textContent = state.keypadMode === "digits" ? "Digits" : "Color";
-      document.getElementById("btn-redo").classList.toggle("disabled", state.redoStack.length === 0);
     }
 
-    function handleDigit(d) {
-      const i = state.selected;
-      if (i == null || state.givens[i]) return;
-      pushHistory();
-      if (state.pencil && state.style !== "It's All Mental") {
-        const idx = state.notes[i].indexOf(d);
-        if (idx >= 0) state.notes[i].splice(idx, 1);
-        else state.notes[i].push(d);
-        state.notes[i].sort((a, b) => a - b);
-      } else {
-        state.board[i] = state.board[i] === d ? 0 : d;
-        state.notes[i] = [];
-      }
+    function startNewGame(difficulty) {
+      const puzzle = generatePuzzle(difficulty);
+      state.difficulty = difficulty;
+      state.solution = puzzle.solution;
+      state.givens = puzzle.givens;
+      state.board = puzzle.board;
+      state.notes = Array.from({ length: 81 }, () => []);
+      state.selected = puzzle.givens[0] || 0;
+      state.notesMode = false;
+      state.mistakes = 0;
+      state.seconds = 0;
+      state.completed = false;
+      stats.played += 1;
       saveState();
       renderGame();
-      if (state.board.every((v, idx) => v === state.solution[idx])) {
-        stopTimer();
-        recordStat("completed");
-        openModal("Puzzle Solved!", `<p>Completed <strong>${state.difficulty}</strong> in ${document.getElementById("game-timer").textContent}.</p>`);
-      }
+      showScreen("game");
     }
 
-    function handleErase() {
-      const i = state.selected;
-      if (i == null || state.givens[i]) return;
-      pushHistory();
-      state.board[i] = 0;
-      state.notes[i] = [];
-      saveState();
-      renderGame();
+    function isPeer(a, b) {
+      if (a === b) return false;
+      const ra = Math.floor(a / 9), ca = a % 9;
+      const rb = Math.floor(b / 9), cb = b % 9;
+      return ra === rb || ca === cb || (Math.floor(ra / 3) === Math.floor(rb / 3) && Math.floor(ca / 3) === Math.floor(cb / 3));
     }
 
     function renderGame() {
-      document.getElementById("game-diff").textContent = state.difficulty;
-      updateTimerLabel();
-      renderKeypad();
+      const givenSet = new Set(state.givens);
+      const sel = state.selected;
+      const selVal = state.board[sel];
 
-      const grid = document.getElementById("sudoku-grid");
+      $("label-diff").textContent = state.difficulty;
+      $("label-mistakes").textContent = `Mistakes: ${state.mistakes}/3`;
+      $("label-timer").textContent = formatTime(state.seconds);
+      $("btn-notes").classList.toggle("active", state.notesMode);
+
+      const grid = $("board-grid");
       grid.innerHTML = "";
-      const selR = Math.floor(state.selected / 9);
-      const selC = state.selected % 9;
-      const selVal = state.board[state.selected];
 
       for (let i = 0; i < 81; i++) {
-        const r = Math.floor(i / 9), c = i % 9;
         const cell = document.createElement("div");
-        const isAlt = ((Math.floor(r / 3) + Math.floor(c / 3)) % 2) === 1;
-        cell.className = "cell" + (isAlt ? " alt" : "");
-        if (c === 2 || c === 5) cell.classList.add("b-right");
-        if (r === 2 || r === 5) cell.classList.add("b-bottom");
-        if (i === state.selected) cell.classList.add("selected");
+        cell.className = "cell";
+        const r = Math.floor(i / 9), c = i % 9;
+        if (c === 2 || c === 5) cell.classList.add("box-right");
+        if (r === 2 || r === 5) cell.classList.add("box-bottom");
 
-        if (state.cellColor[i] === "green") cell.classList.add("hl-green");
-        if (state.cellColor[i] === "purple") cell.classList.add("hl-purple");
-        if (state.cellColor[i] === "yellow") cell.classList.add("hl-yellow");
-
-        if (state.style === "The Patterns Game" && selVal && state.board[i] === selVal && i !== state.selected) {
-          cell.classList.add("hl-purple");
+        const isGiven = givenSet.has(i);
+        if (isGiven) cell.classList.add("given");
+        if (i === sel) cell.classList.add("selected");
+        else if (state.settings.highlightPeers && (isPeer(i, sel) || (selVal && state.board[i] === selVal))) {
+          cell.classList.add("related");
         }
 
-        if (state.board[i]) {
-          cell.textContent = state.board[i];
-          cell.classList.add(state.givens[i] ? "given" : "user-val");
-          if (state.style !== "Pencil and Paper" && state.board[i] !== state.solution[i]) {
-            cell.classList.add("conflict");
+        const val = state.board[i];
+        if (val) {
+          cell.textContent = val;
+          if (state.settings.highlightErrors && !isGiven && val !== state.solution[i]) {
+            cell.classList.add("error");
           }
-        } else if (state.notes[i].length && state.style !== "It's All Mental") {
+        } else if (state.notes[i] && state.notes[i].length) {
           const notesEl = document.createElement("div");
-          notesEl.className = "notes";
-          for (let d = 1; d <= 9; d++) {
+          notesEl.className = "notes-grid";
+          for (let n = 1; n <= 9; n++) {
             const sp = document.createElement("span");
-            sp.textContent = state.notes[i].includes(d) ? d : "";
+            sp.textContent = state.notes[i].includes(n) ? n : "";
             notesEl.appendChild(sp);
           }
           cell.appendChild(notesEl);
         }
 
-        cell.onclick = () => { state.selected = i; renderGame(); };
+        cell.addEventListener("click", () => {
+          state.selected = i;
+          renderGame();
+        });
         grid.appendChild(cell);
       }
     }
 
-    function openModal(title, html) {
-      document.getElementById("modal-title").textContent = title;
-      document.getElementById("modal-body").innerHTML = html;
-      document.getElementById("overlay").classList.add("open");
-    }
-
-    document.getElementById("modal-close").onclick = () => document.getElementById("overlay").classList.remove("open");
-
-    document.getElementById("btn-pencil").onclick = () => { state.pencil = !state.pencil; renderKeypad(); };
-    document.getElementById("btn-mode").onclick = () => {
-      state.keypadMode = state.keypadMode === "digits" ? "colors" : "digits";
-      renderKeypad();
-    };
-    document.getElementById("btn-menu").onclick = () => { saveState(); showScreen("screen-menu"); };
-    document.getElementById("btn-undo").onclick = () => {
-      if (!state.history.length) return;
-      state.redoStack.push({
-        board: [...state.board],
-        notes: state.notes.map(n => [...n]),
-        cellColor: [...state.cellColor]
-      });
-      const prev = state.history.pop();
-      state.board = prev.board; state.notes = prev.notes; state.cellColor = prev.cellColor;
-      saveState(); renderGame();
-    };
-    document.getElementById("btn-redo").onclick = () => {
-      if (!state.redoStack.length) return;
-      state.history.push({
-        board: [...state.board],
-        notes: state.notes.map(n => [...n]),
-        cellColor: [...state.cellColor]
-      });
-      const next = state.redoStack.pop();
-      state.board = next.board; state.notes = next.notes; state.cellColor = next.cellColor;
-      saveState(); renderGame();
-    };
-    document.getElementById("btn-hint").onclick = () => {
+    function placeNumber(num) {
+      if (state.completed) return;
       const i = state.selected;
-      if (i == null || state.givens[i]) return;
-      pushHistory();
-      state.board[i] = state.solution[i];
-      state.notes[i] = [];
-      recordStat("hints");
+      const givenSet = new Set(state.givens);
+      if (givenSet.has(i)) return;
+
+      if (state.notesMode) {
+        state.board[i] = 0;
+        const arr = state.notes[i] || [];
+        state.notes[i] = arr.includes(num) ? arr.filter((x) => x !== num) : [...arr, num].sort();
+      } else {
+        state.notes[i] = [];
+        state.board[i] = num;
+        if (num !== state.solution[i]) {
+          state.mistakes += 1;
+          if (state.mistakes >= 3) {
+            saveState();
+            renderGame();
+            openModal("Out of Mistakes", "<p>You reached 3 mistakes. Start a new board whenever you are ready.</p>");
+            return;
+          }
+        } else if (state.board.every((v, idx) => v === state.solution[idx])) {
+          state.completed = true;
+          stats.won += 1;
+          const prev = stats.bestTimes[state.difficulty];
+          if (!prev || state.seconds < prev) stats.bestTimes[state.difficulty] = state.seconds;
+          saveState();
+          renderGame();
+          openModal("Puzzle Complete", `<p>Solved ${state.difficulty} in <strong>${formatTime(state.seconds)}</strong>.</p>`);
+          return;
+        }
+      }
       saveState();
       renderGame();
-    };
+    }
 
-    document.querySelectorAll("[data-nav]").forEach(b => b.onclick = () => showScreen(b.dataset.nav));
-    document.querySelectorAll("[data-diff]").forEach(b => b.onclick = () => { recordStat("started"); newPuzzle(b.dataset.diff); });
-    document.querySelectorAll("[data-style]").forEach(b => b.onclick = () => { recordStat("started"); newPuzzle(state.difficulty, b.dataset.style); });
+    function openModal(title, html) {
+      $("modal-title").textContent = title;
+      $("modal-body").innerHTML = html;
+      $("modal-backdrop").classList.add("open");
+    }
 
-    document.querySelectorAll("[data-action]").forEach(b => {
-      b.onclick = () => {
-        const act = b.dataset.action;
-        if (act === "today" || act === "today-one") { recordStat("started"); newPuzzle("Moderate"); }
-        else if (act === "saved") {
-          if (state.solution && state.solution.length === 81) { showScreen("screen-game"); renderGame(); startTimer(); }
-          else openModal("Saved Games", "<p>No saved puzzle yet. Start a game to save progress.</p>");
-        } else if (act === "learn") {
-          const list = LEARN_TOPICS.map(([t, d]) =>
-            `<div class="learn-item" onclick="alert(${JSON.stringify(t + ': ' + d)})"><strong>${t}</strong> &rsaquo;</div>`
-          ).join("");
-          openModal("Enjoying Sudoku", list);
-        } else if (act === "stats") {
-          const s = JSON.parse(localStorage.getItem(STATS_KEY) || '{"started":0,"completed":0,"hints":0}');
-          openModal("Statistics", `<p>Games Started: ${s.started}<br>Completed: ${s.completed}<br>Hints Used: ${s.hints}</p>`);
-        } else if (act === "settings") {
-          openModal("Settings", "<p>Offline storage is active via <code>localStorage</code>. Ad slots (#ad-menu-slot, #ad-game-slot) are ready for your ad script.</p>");
-        } else if (act === "feedback") {
-          openModal("Feedback", "<p>Recreating <strong>Sudoku pour mon amour</strong> offline on iPadOS.</p>");
-        } else if (act === "enter") {
-          openModal("Enter Puzzle", "<p>Camera OCR isn't available offline in Safari. Start any puzzle from <em>All Difficulties</em> or use the Hint button to test custom setups.</p>");
-        }
-      };
+    function buildKeypad() {
+      const pad = $("numpad");
+      pad.innerHTML = "";
+      for (let n = 1; n <= 9; n++) {
+        const b = document.createElement("button");
+        b.className = "num-btn";
+        b.textContent = n;
+        b.addEventListener("click", () => placeNumber(n));
+        pad.appendChild(b);
+      }
+    }
+
+    $("btn-toggle-diff").addEventListener("click", () => {
+      const d = $("diff-drawer");
+      d.style.display = d.style.display === "none" ? "block" : "none";
     });
 
-    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");
-    loadState();
-    renderDrawers();
-  </script>
-</body>
-</html>
+    document.querySelectorAll(".diff-btn").forEach((btn) => {
+      btn.addEventListener("click", () => startNewGame(btn.dataset.diff));
+    });
 
-On Dec 26, 2026, at 3:14 PM, Chris Hatcher <cihatcher@yahoo.com> wrote:
+    $("btn-continue").addEventListener("click", () => {
+      renderGame();
+      showScreen("game");
+    });
 
-﻿
-https://hatcherc72-a11y.github.io/ipad-pwa/
+    $("btn-menu").addEventListener("click", () => {
+      $("btn-continue").style.display = state.completed ? "none" : "block";
+      showScreen("menu");
+    });
 
-On Saturday, December 26, 2026 at 03:02:20 PM CST, Chris Hatcher <cihatcher@yahoo.com> wrote:
+    $("btn-new-board").addEventListener("click", () => startNewGame(state.difficulty));
 
+    $("btn-notes").addEventListener("click", () => {
+      state.notesMode = !state.notesMode;
+      renderGame();
+    });
 
-const CACHE = "rec-app-v1";
-const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png"];
+    $("btn-erase").addEventListener("click", () => {
+      const givenSet = new Set(state.givens);
+      if (givenSet.has(state.selected)) return;
+      state.board[state.selected] = 0;
+      state.notes[state.selected] = [];
+      saveState();
+      renderGame();
+    });
 
-self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)));
-  self.skipWaiting();
-});
+    $("btn-hint").addEventListener("click", () => {
+      if (state.completed) return;
+      const i = state.selected;
+      state.notes[i] = [];
+      state.board[i] = state.solution[i];
+      saveState();
+      renderGame();
+    });
 
-self.addEventListener("activate", (e) => {
-  e.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
-    )
-  );
-  self.clients.claim();
-});
+    $("btn-learn").addEventListener("click", () => {
+      openModal(
+        "How to Play",
+        "<p>Fill each row, column, and 3×3 box with the digits 1–9 without repeating.</p><p>Use <strong>Notes</strong> for pencil marks, <strong>Erase</strong> to clear a cell, and <strong>Hint</strong> to reveal the selected square.</p>"
+      );
+    });
 
-self.addEventListener("fetch", (e) => {
-  if (e.request.method !== "GET") return;
-  e.respondWith(
-    caches.match(e.request).then((cached) => cached || fetch(e.request))
-  );
-});
+    $("btn-stats").addEventListener("click", () => {
+      const bestRows = ["Easy", "Medium", "Hard", "Expert"]
+        .map((d) => `<div class="modal-row"><span>${d} Best</span><strong>${stats.bestTimes[d] ? formatTime(stats.bestTimes[d]) : "--:--"}</strong></div>`)
+        .join("");
+      openModal(
+        "Stats",
+        `<div class="modal-row"><span>Games Started</span><strong>${stats.played}</strong></div>
+         <div class="modal-row"><span>Games Won</span><strong>${stats.won}</strong></div>
+         ${bestRows}`
+      );
+    });
 
-On Dec 26, 2026, at 2:59 PM, Chris Hatcher <cihatcher@yahoo.com> wrote:
+    $("btn-settings").addEventListener("click", () => {
+      openModal(
+        "Settings",
+        `<label class="modal-row"><span>Highlight rows, columns & matching numbers</span><input id="opt-peers" type="checkbox" ${state.settings.highlightPeers ? "checked" : ""} /></label>
+         <label class="modal-row"><span>Highlight mistakes in red</span><input id="opt-errors" type="checkbox" ${state.settings.highlightErrors ? "checked" : ""} /></label>`
+      );
+      $("opt-peers").onchange = (e) => { state.settings.highlightPeers = e.target.checked; saveState(); };
+      $("opt-errors").onchange = (e) => { state.settings.highlightErrors = e.target.checked; saveState(); };
+    });
 
-﻿
-{
-  "name": "My Recreated App",
-  "short_name": "Recreated",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#111827",
-  "theme_color": "#111827",
-  "icons": [
-    { "src": "./icon-180.png", "sizes": "180x180", "type": "image/png" }
-  ]
-}
+    $("btn-modal-close").addEventListener("click", () => $("modal-backdrop").classList.remove("open"));
+    $("modal-backdrop").addEventListener("click", (e) => {
+      if (e.target === $("modal-backdrop")) $("modal-backdrop").classList.remove("open");
+    });
 
-On Dec 26, 2026, at 2:56 PM, Chris Hatcher <cihatcher@yahoo.com> wrote:
+    buildKeypad();
+    loadSaved();
 
-﻿
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#111827" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="apple-touch-icon" href="./icon-180.png" />
-  <title>My Recreated App</title>
-  <style>
-    body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; background: #111827; color: #f9fafb; }
-    .row { display: flex; gap: 8px; margin-bottom: 16px; }
-    input { flex: 1; padding: 12px; border-radius: 8px; border: 1px solid #374151; background: #1f2937; color: #fff; }
-    button { padding: 12px 16px; border-radius: 8px; border: 0; background: #2563eb; color: #fff; font-weight: 600; }
-    ul { list-style: none; padding: 0; margin: 0; }
-    li { padding: 12px; border-bottom: 1px solid #374151; display: flex; justify-content: space-between; }
-  </style>
-</head>
-<body>
-  <h1>My Recreated App</h1>
-  <div class="row">
-    <input id="itemInput" placeholder="Add an entry..." />
-    <button id="addBtn">Save</button>
-  </div>
-  <ul id="list"></ul>
-  <script>
-    const KEY = "pwa_items_v1";
-    const listEl = document.getElementById("list");
-    const inputEl = document.getElementById("itemInput");
-    const load = () => JSON.parse(localStorage.getItem(KEY) || "[]");
-    const save = (items) => localStorage.setItem(KEY, JSON.stringify(items));
-    function render() {
-      const items = load();
-      listEl.innerHTML = "";
-      items.forEach((text, i) => {
-        const li = document.createElement("li");
-        li.textContent = text;
-        const del = document.createElement("button");
-        del.textContent = "Remove";
-        del.onclick = () => { items.splice(i, 1); save(items); render(); };
-        li.appendChild(del);
-        listEl.appendChild(li);
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
       });
     }
-    document.getElementById("addBtn").onclick = () => {
-      const v = inputEl.value.trim();
-      if (!v) return;
-      const items = load(); items.unshift(v); save(items); inputEl.value = ""; render();
-    };
-    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");
-    render();
   </script>
 </body>
 </html>
