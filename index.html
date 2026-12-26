@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#111827" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <title>My Recreated App</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; background: #111827; color: #f9fafb; }
+    .row { display: flex; gap: 8px; margin-bottom: 16px; }
+    input { flex: 1; padding: 12px; border-radius: 8px; border: 1px solid #374151; background: #1f2937; color: #fff; }
+    button { padding: 12px 16px; border-radius: 8px; border: 0; background: #2563eb; color: #fff; font-weight: 600; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { padding: 12px; border-bottom: 1px solid #374151; display: flex; justify-content: space-between; }
+  </style>
+</head>
+<body>
+  <h1>My Recreated App</h1>
+  <div class="row">
+    <input id="itemInput" placeholder="Add an entry..." />
+    <button id="addBtn">Save</button>
+  </div>
+  <ul id="list"></ul>
+  <script>
+    const KEY = "pwa_items_v1";
+    const listEl = document.getElementById("list");
+    const inputEl = document.getElementById("itemInput");
+    const load = () => JSON.parse(localStorage.getItem(KEY) || "[]");
+    const save = (items) => localStorage.setItem(KEY, JSON.stringify(items));
+    function render() {
+      const items = load();
+      listEl.innerHTML = "";
+      items.forEach((text, i) => {
+        const li = document.createElement("li");
+        li.textContent = text;
+        const del = document.createElement("button");
+        del.textContent = "Remove";
+        del.onclick = () => { items.splice(i, 1); save(items); render(); };
+        li.appendChild(del);
+        listEl.appendChild(li);
+      });
+    }
+    document.getElementById("addBtn").onclick = () => {
+      const v = inputEl.value.trim();
+      if (!v) return;
+      const items = load(); items.unshift(v); save(items); inputEl.value = ""; render();
+    };
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");
+    render();
+  </script>
+</body>
+</html>
