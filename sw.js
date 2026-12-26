@@ -1,10 +1,10 @@
-const CACHE = "spma-v7";
+const CACHE = "spma-v8";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./icon-180.png",
-  "./bg_coast.jpg"
+  "./bg_coast.jpg";
 ];
 
 self.addEventListener("install", (e) => {
