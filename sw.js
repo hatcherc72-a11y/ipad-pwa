@@ -1,5 +1,5 @@
 const CACHE = "rec-app-v3";
-const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", ""./bg-coast.jpg"];
+const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", ""./bg_coast.jpg"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)));
