@@ -1,4 +1,4 @@
-const CACHE = "rec-app-v1";
+const CACHE = "rec-app-v2";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png"];
 
 self.addEventListener("install", (e) => {
@@ -21,4 +21,3 @@ self.addEventListener("fetch", (e) => {
     caches.match(e.request).then((cached) => cached || fetch(e.request))
   );
 });
-
