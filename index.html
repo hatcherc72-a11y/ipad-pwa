@@ -60,7 +60,8 @@
       justify-content: space-between;
       position: relative;
     }
-    .screen.active { display: flex; }
+    .screen.active { display: flex;
+                   padding: env(safe-area-inset-top, 6px) 8px env(safe-area-inset-bottom, 6px}
 
     .title-banner {
       text-align: center;
@@ -130,42 +131,29 @@
 
     /* Ad Slots */
     .ad-slot {
-      width: min(728px, 94vw);
-      height: 62px;
-      margin: 0 auto;
-      border-radius: 8px;
-      border: 1.5px dashed rgba(255, 255, 255, 0.75);
-      background: rgba(15, 23, 42, 0.55);
-      color: #e5e7eb;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      letter-spacing: 0.4px;
-      backdrop-filter: blur(4px);
+      width: 100%;
+      max-width: none'
+      height: 54px;
     }
 
     /* Game Screen */
     .game-layout {
       flex: 1;
+      width: 100%;
       display: flex;
-      align-items: center;
+      align-items: stretch;
       justify-content: center;
-      gap: 16px;
+      gap: 10px;
       min-height: 0;
-      margin-top: 6px;
+      margin-top: 4px;
     }
     .board-panel {
-      background: rgba(212, 218, 226, 0.92);
-      border: 3px solid #111;
-      border-radius: 6px;
+      flex: 1 1 auto;
+      width: auto;
+      height: 100%
+      max-width: none;
+      aspect-ratio: auto;
       padding: 6px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
-      display: flex;
-      flex-direction: column;
-      height: min(80vh, 660px);
-      aspect-ratio: 1 / 1.12;
-      max-width: 72vw;
     }
     .board-meta {
       display: flex;
@@ -222,18 +210,7 @@
 
     /* Right Keypad */
     .keypad {
-      width: clamp(165px, 23vw, 240px);
-      height: min(80vh, 660px);
-      background:
-        radial-gradient(circle at 30% 20%, rgba(255,255,255,0.45), transparent 55%),
-        linear-gradient(160deg, #b8b5ae 0%, #8f8b84 100%);
-      border: 3px solid #111;
-      border-radius: 16px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      flex: 0 0 clamp(175px, 24vw, 260px);
     }
     .keypad-title {
       text-align: center;
