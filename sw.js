@@ -1,4 +1,4 @@
-const CACHE = "spma-v12";
+const CACHE = "spma-v13";
 const ASSETS = [
   "./",
   "./index.html",
