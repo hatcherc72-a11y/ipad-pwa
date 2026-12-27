@@ -68,9 +68,7 @@
       z-index: 1;
     }
 
-    .screen.active {
-      display: flex;
-    }
+    .screen.active { display: flex; }
 
     .ad-slot {
       width: min(640px, 88vw);
@@ -89,13 +87,8 @@
     }
 
     /* Main Menu */
-    #screen-menu {
-      align-items: stretch;
-    }
-
-    #screen-menu .ad-slot {
-      align-self: center;
-    }
+    #screen-menu { align-items: stretch; }
+    #screen-menu .ad-slot { align-self: center; }
 
     .menu-hero {
       width: 100%;
@@ -143,15 +136,8 @@
       box-shadow: 0 5px 14px rgba(0, 0, 0, 0.35);
     }
 
-    .btn-primary {
-      background: #c81e1e;
-      color: #ffffff;
-    }
-
-    .btn-secondary {
-      background: var(--pill-bg);
-      color: #111827;
-    }
+    .btn-primary { background: #c81e1e; color: #ffffff; }
+    .btn-secondary { background: var(--pill-bg); color: #111827; }
 
     .drawer {
       background: #eef2f6;
@@ -159,14 +145,11 @@
       border: 2.5px solid #16191e;
       border-radius: 14px;
       padding: 16px 18px;
-      width: clamp(240px, 30vw, 320px);
+      width: clamp(250px, 32vw, 340px);
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
     }
 
-    .drawer h3 {
-      margin: 0 0 10px;
-      font-size: 16px;
-    }
+    .drawer h3 { margin: 0 0 10px; font-size: 16px; }
 
     .diff-grid {
       display: grid;
@@ -182,6 +165,12 @@
       color: #111827;
       font-weight: 700;
       cursor: pointer;
+    }
+
+    .diff-btn.saved-btn {
+      grid-column: 1 / -1;
+      background: var(--pill-active);
+      color: #ffffff;
     }
 
     /* Game Screen */
@@ -236,10 +225,7 @@
       cursor: pointer;
     }
 
-    .mini-ctrl.active {
-      background: var(--pill-active);
-      color: #ffffff;
-    }
+    .mini-ctrl.active { background: var(--pill-active); color: #ffffff; }
 
     .board-panel {
       flex: 1;
@@ -296,16 +282,12 @@
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
     }
 
-    .cell.box-alt {
-      background: var(--cell-solid-alt);
-    }
-
+    .cell.box-alt { background: var(--cell-solid-alt); }
     .cell:nth-child(9n) { border-right: none; }
     .cell:nth-last-child(-n+9) { border-bottom: none; }
     .cell.box-right { border-right: 3px solid var(--grid-frame); }
     .cell.box-bottom { border-bottom: 3px solid var(--grid-frame); }
 
-    /* Distinct highlights: number match (purple) vs selected cell (cyan-blue) */
     .cell.matched-num {
       background: var(--cell-match);
       color: var(--cell-match-ink);
@@ -327,7 +309,6 @@
       text-shadow: none;
     }
 
-    /* Larger, clearer grid note numbers */
     .notes-grid {
       width: 100%;
       height: 100%;
@@ -342,14 +323,8 @@
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
     }
 
-    .cell.matched-num .notes-grid {
-      color: #ffffff;
-    }
-
-    .cell.selected .notes-grid {
-      color: #0f172a;
-      text-shadow: none;
-    }
+    .cell.matched-num .notes-grid { color: #ffffff; }
+    .cell.selected .notes-grid { color: #0f172a; text-shadow: none; }
 
     .notes-grid span {
       display: flex;
@@ -382,12 +357,7 @@
       line-height: 1.05;
     }
 
-    .pad-group {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
+    .pad-group { display: flex; flex-direction: column; gap: 4px; }
     .pad-label {
       font-size: 11px;
       font-weight: 800;
@@ -410,7 +380,6 @@
       gap: 7px;
     }
 
-    /* Top Notes Keypad — smaller, clearly distinct */
     .note-btn {
       height: clamp(32px, 4.1vh, 40px);
       border-radius: 11px;
@@ -432,7 +401,6 @@
       border-color: #111827;
     }
 
-    /* Middle Digits Keypad — larger, primary */
     .digit-btn {
       height: clamp(46px, 5.9vh, 58px);
       border-radius: 16px;
@@ -472,11 +440,7 @@
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
 
-    .action-pill.active {
-      background: var(--pill-active);
-      color: #ffffff;
-    }
-
+    .action-pill.active { background: var(--pill-active); color: #ffffff; }
     .action-pill:disabled {
       background: #7c828a;
       color: #4b525c;
@@ -484,6 +448,8 @@
       box-shadow: none;
       cursor: default;
     }
+
+    .hidden { display: none !important; }
 
     /* Modal */
     .modal-backdrop {
@@ -518,6 +484,47 @@
       border-bottom: 1px solid #e2e8f0;
     }
 
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 10px;
+    }
+
+    .modal-choice {
+      width: 100%;
+      border: 2px solid #16191e;
+      border-radius: 12px;
+      padding: 11px 15px;
+      font-size: 15px;
+      font-weight: 700;
+      background: var(--pill-bg);
+      color: #111827;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+    }
+
+    .modal-choice span.penalty {
+      font-size: 12px;
+      font-weight: 700;
+      color: #b91c1c;
+    }
+
+    .modal-choice.primary {
+      background: var(--pill-active);
+      color: #ffffff;
+    }
+
+    .modal-choice.primary span.penalty { color: #dcfce7; }
+
+    .modal-choice:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
     @media (orientation: portrait) {
       .menu-stage { flex-direction: column; justify-content: center; }
       .game-layout { flex-direction: column; }
@@ -539,16 +546,16 @@
 
     <div class="menu-stage">
       <div class="menu-actions">
-        <button id="btn-continue" class="btn-primary" style="display:none;">Continue Game</button>
-        <button id="btn-toggle-diff" class="btn-primary">New Game</button>
+        <button id="btn-toggle-diff" class="btn-primary">Play Game</button>
         <button id="btn-learn" class="btn-secondary">How to Play</button>
         <button id="btn-stats" class="btn-secondary">Stats</button>
         <button id="btn-settings" class="btn-secondary">Settings</button>
       </div>
 
       <div id="diff-drawer" class="drawer" style="display:none;">
-        <h3>Select Difficulty</h3>
+        <h3>Select Game</h3>
         <div class="diff-grid">
+          <button id="btn-saved-game" class="diff-btn saved-btn hidden">Saved Game</button>
           <button class="diff-btn" data-diff="Easy">Easy</button>
           <button class="diff-btn" data-diff="Medium">Medium</button>
           <button class="diff-btn" data-diff="Difficult">Difficult</button>
@@ -603,7 +610,7 @@
           <button id="btn-off" class="action-pill">Off</button>
           <button id="btn-undo" class="action-pill" disabled>Undo</button>
           <button id="btn-hint" class="action-pill">Hint</button>
-          <button id="btn-redo" class="action-pill" disabled>Redo</button>
+          <button id="btn-redo" class="action-pill hidden">Redo</button>
           <button id="btn-menu" class="action-pill">Menu</button>
         </div>
       </aside>
@@ -615,14 +622,15 @@
     <div class="modal-card">
       <h2 id="modal-title" style="margin:0 0 12px;">Title</h2>
       <div id="modal-body"></div>
-      <div style="margin-top:14px; text-align:right;">
+      <div id="modal-footer" style="margin-top:14px; text-align:right;">
         <button id="btn-modal-close" class="btn-primary" style="width:auto; padding:9px 18px; font-size:15px;">Close</button>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "spma_state_v5";
+    const STORAGE_KEY = "spma_state_v7";
+    const SAVED_GAME_KEY = "spma_saved_game_v1";
     const STATS_KEY = "spma_stats_v1";
 
     const BASE_SOLUTION = [
@@ -647,17 +655,20 @@
       notes: Array.from({ length: 81 }, () => []),
       history: [],
       redoStack: [],
+      bookmark: null,
       selected: 0,
       selectedNumber: null,
       pencilMode: false,
       paused: false,
       seconds: 0,
       completed: false,
-      settings: { highlightErrors: true }
+      settings: { showSolvable: false }
     };
 
     let stats = { played: 0, won: 0, bestTimes: {} };
     let timerId = null;
+    let modalOpen = false;
+    let flaggedErrors = new Set();
 
     const $ = (id) => document.getElementById(id);
 
@@ -709,6 +720,21 @@
       } catch {}
     }
 
+    function hasSavedGame() {
+      try {
+        const raw = localStorage.getItem(SAVED_GAME_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        return Boolean(parsed && Array.isArray(parsed.board) && parsed.board.length === 81);
+      } catch {
+        return false;
+      }
+    }
+
+    function updateSavedGameButton() {
+      $("btn-saved-game").classList.toggle("hidden", !hasSavedGame());
+    }
+
     function loadSaved() {
       try {
         const s = JSON.parse(localStorage.getItem(STATS_KEY) || "null");
@@ -723,9 +749,9 @@
             redoStack: Array.isArray(st.redoStack) ? st.redoStack : [],
             paused: false
           };
-          $("btn-continue").style.display = state.completed ? "none" : "block";
         }
       } catch {}
+      updateSavedGameButton();
     }
 
     function formatTime(sec) {
@@ -740,28 +766,50 @@
       return `${m}:${s}`;
     }
 
-    function showScreen(name) {
-      $("screen-menu").classList.toggle("active", name === "menu");
-      $("screen-game").classList.toggle("active", name === "game");
-      if (name === "game" && !state.paused) startTimer();
-      else stopTimer();
+    function addTimePenalty(seconds) {
+      state.seconds += seconds;
+      $("label-timer").textContent = formatTime(state.seconds);
+      saveState();
     }
 
-    function startTimer() {
-      stopTimer();
-      timerId = setInterval(() => {
-        if (!state.completed && !state.paused) {
-          state.seconds += 1;
-          $("label-timer").textContent = formatTime(state.seconds);
+    function isBoardSolvable(boardArr) {
+      for (let i = 0; i < 81; i++) {
+        if (boardArr[i] !== 0 && boardArr[i] !== state.solution[i]) return false;
+      }
+      return true;
+    }
+
+    function canRunTimer() {
+      return (
+        $("screen-game").classList.contains("active") &&
+        !state.paused &&
+        !state.completed &&
+        !modalOpen &&
+        !document.hidden
+      );
+    }
+
+    function syncTimer() {
+      if (canRunTimer()) {
+        if (!timerId) {
+          timerId = setInterval(() => {
+            if (canRunTimer()) {
+              state.seconds += 1;
+              $("label-timer").textContent = formatTime(state.seconds);
+            }
+          }, 1000);
         }
-      }, 1000);
-    }
-
-    function stopTimer() {
-      if (timerId) {
+      } else if (timerId) {
         clearInterval(timerId);
         timerId = null;
       }
+    }
+
+    function showScreen(name) {
+      $("screen-menu").classList.toggle("active", name === "menu");
+      $("screen-game").classList.toggle("active", name === "game");
+      if (name === "menu") updateSavedGameButton();
+      syncTimer();
     }
 
     function setPaused(paused) {
@@ -770,13 +818,13 @@
       $("board-grid").classList.toggle("paused", paused);
       $("btn-pause").classList.toggle("active", paused);
       $("btn-pause").textContent = paused ? "Resume" : "Pause";
-      if (paused) stopTimer();
-      else if ($("screen-game").classList.contains("active")) startTimer();
+      syncTimer();
       saveState();
     }
 
     function startNewGame(difficulty) {
       const puzzle = generatePuzzle(difficulty);
+      flaggedErrors.clear();
       state.difficulty = difficulty;
       state.solution = puzzle.solution;
       state.givens = puzzle.givens;
@@ -784,6 +832,7 @@
       state.notes = Array.from({ length: 81 }, () => []);
       state.history = [];
       state.redoStack = [];
+      state.bookmark = null;
       state.selected = puzzle.givens[0] || 0;
       state.selectedNumber = null;
       state.pencilMode = false;
@@ -806,7 +855,12 @@
       $("btn-pencil").classList.toggle("active", state.pencilMode);
       $("btn-off").classList.toggle("active", state.selectedNumber === null && !state.pencilMode);
       $("btn-undo").disabled = state.history.length === 0 || state.paused;
-      $("btn-redo").disabled = state.redoStack.length === 0 || state.paused;
+
+      // Redo appears only after Undo has been used (when redoStack is non-empty)
+      const hasRedo = state.redoStack.length > 0;
+      $("btn-redo").classList.toggle("hidden", !hasRedo);
+      $("btn-redo").disabled = !hasRedo || state.paused;
+
       $("pause-overlay").classList.toggle("open", state.paused);
       $("board-grid").classList.toggle("paused", state.paused);
       $("btn-pause").classList.toggle("active", state.paused);
@@ -834,15 +888,13 @@
         const val = state.board[i];
         const isGiven = givenSet.has(i);
 
-        if (highlightValue && val === highlightValue) {
-          cell.classList.add("matched-num");
-        }
-        if (i === sel) {
-          cell.classList.add("selected");
-        }
+        if (highlightValue && val === highlightValue) cell.classList.add("matched-num");
+        if (i === sel) cell.classList.add("selected");
+
         if (val) {
           cell.textContent = val;
-          if (state.settings.highlightErrors && !isGiven && val !== state.solution[i]) {
+          const isWrong = !isGiven && val !== state.solution[i];
+          if ((state.settings.showSolvable || flaggedErrors.has(i)) && isWrong) {
             cell.classList.add("error");
           }
         } else if (state.notes[i] && state.notes[i].length) {
@@ -883,11 +935,13 @@
           : [...currentNotes, num].sort();
         if (currentVal === 0 && nextNotes.join(",") === currentNotes.join(",")) return;
         pushHistory();
+        flaggedErrors.delete(cellIndex);
         state.board[cellIndex] = 0;
         state.notes[cellIndex] = nextNotes;
       } else {
         if (currentVal === num) return;
         pushHistory();
+        flaggedErrors.delete(cellIndex);
         state.notes[cellIndex] = [];
         state.board[cellIndex] = num;
         if (state.board.every((v, idx) => v === state.solution[idx])) {
@@ -897,6 +951,7 @@
           if (!prev || state.seconds < prev) stats.bestTimes[state.difficulty] = state.seconds;
           saveState();
           renderGame();
+          syncTimer();
           openModal("Puzzle Complete", `<p>Solved ${state.difficulty} in <strong>${formatClock(state.seconds)}</strong>.</p>`);
           return;
         }
@@ -907,30 +962,23 @@
 
     function selectNoteNumber(num) {
       if (state.paused) return;
-      if (state.pencilMode && state.selectedNumber === num) {
-        state.selectedNumber = null;
-      } else {
-        state.pencilMode = true;
-        state.selectedNumber = num;
-      }
+      if (state.pencilMode && state.selectedNumber === num) state.selectedNumber = null;
+      else { state.pencilMode = true; state.selectedNumber = num; }
       saveState();
       renderGame();
     }
 
     function selectDigitNumber(num) {
       if (state.paused) return;
-      if (!state.pencilMode && state.selectedNumber === num) {
-        state.selectedNumber = null;
-      } else {
-        state.pencilMode = false;
-        state.selectedNumber = num;
-      }
+      if (!state.pencilMode && state.selectedNumber === num) state.selectedNumber = null;
+      else { state.pencilMode = false; state.selectedNumber = num; }
       saveState();
       renderGame();
     }
 
     function undoMove() {
       if (state.paused || state.history.length === 0) return;
+      flaggedErrors.clear();
       state.redoStack.push(makeSnapshot());
       const prev = state.history.pop();
       state.board = prev.board;
@@ -943,6 +991,7 @@
 
     function redoMove() {
       if (state.paused || state.redoStack.length === 0) return;
+      flaggedErrors.clear();
       state.history.push(makeSnapshot());
       const next = state.redoStack.pop();
       state.board = next.board;
@@ -951,6 +1000,277 @@
       state.completed = next.completed;
       saveState();
       renderGame();
+    }
+
+    function getCandidates(idx) {
+      if (state.board[idx] !== 0) return [];
+      const r = Math.floor(idx / 9), c = idx % 9;
+      const boxR = Math.floor(r / 3) * 3, boxC = Math.floor(c / 3) * 3;
+      const used = new Set();
+      for (let i = 0; i < 9; i++) {
+        if (state.board[r * 9 + i]) used.add(state.board[r * 9 + i]);
+        if (state.board[i * 9 + c]) used.add(state.board[i * 9 + c]);
+      }
+      for (let dr = 0; dr < 3; dr++) {
+        for (let dc = 0; dc < 3; dc++) {
+          const v = state.board[(boxR + dr) * 9 + (boxC + dc)];
+          if (v) used.add(v);
+        }
+      }
+      const res = [];
+      for (let n = 1; n <= 9; n++) if (!used.has(n)) res.push(n);
+      return res;
+    }
+
+    function computeHint() {
+      const empties = [];
+      for (let i = 0; i < 81; i++) if (state.board[i] === 0) empties.push(i);
+      if (!empties.length) return null;
+
+      // 1. Check for Naked Single (easier technique -> +15s)
+      for (const idx of empties) {
+        const cands = getCandidates(idx);
+        if (cands.length === 1) {
+          const r = Math.floor(idx / 9) + 1, c = (idx % 9) + 1;
+          return {
+            title: "Naked Single",
+            summary: `Look at Row ${r}, Column ${c}. Only one digit can legally go there.`,
+            detail: `Every other digit from 1–9 is already placed in Row ${r}, Column ${c}, or its 3×3 box. That leaves <strong>${cands[0]}</strong>.`,
+            penalty: 15,
+            cell: idx
+          };
+        }
+      }
+
+      // 2. Check for Hidden Single (moderate technique -> +30s)
+      for (const idx of empties) {
+        const r = Math.floor(idx / 9), c = idx % 9;
+        const cands = getCandidates(idx);
+        for (const n of cands) {
+          const rowCount = Array.from({ length: 9 }, (_, cc) => r * 9 + cc).filter((j) => getCandidates(j).includes(n)).length;
+          if (rowCount === 1) {
+            return {
+              title: "Hidden Single (Row)",
+              summary: `Check where the digit ${n} can go in Row ${r + 1}.`,
+              detail: `In Row ${r + 1}, <strong>${n}</strong> only fits at Row ${r + 1}, Column ${c + 1}.`,
+              penalty: 30,
+              cell: idx
+            };
+          }
+          const colCount = Array.from({ length: 9 }, (_, rr) => rr * 9 + c).filter((j) => getCandidates(j).includes(n)).length;
+          if (colCount === 1) {
+            return {
+              title: "Hidden Single (Column)",
+              summary: `Check where the digit ${n} can go in Column ${c + 1}.`,
+              detail: `In Column ${c + 1}, <strong>${n}</strong> only fits at Row ${r + 1}, Column ${c + 1}.`,
+              penalty: 30,
+              cell: idx
+            };
+          }
+        }
+      }
+
+      // 3. Fallback strategic hint (harder technique -> +45s)
+      const pick = empties[0];
+      const r = Math.floor(pick / 9) + 1, c = (pick % 9) + 1;
+      return {
+        title: "Strategic Deduction",
+        summary: `Focus on Row ${r}, Column ${c}.`,
+        detail: `Try placing <strong>${state.solution[pick]}</strong> at Row ${r}, Column ${c}.`,
+        penalty: 45,
+        cell: pick
+      };
+    }
+
+    function showHintModal() {
+      const hint = computeHint();
+      if (!hint) return;
+      state.selected = hint.cell;
+      addTimePenalty(hint.penalty);
+      renderGame();
+
+      openModal(
+        `Hint — ${hint.title}`,
+        `<p>${hint.summary}</p><p id="hint-more" class="hidden" style="margin-top:10px; padding:10px; background:#e2e8f0; border-radius:8px;">${hint.detail}</p><p style="font-size:12px; color:#64748b; margin-top:10px;">Time penalty added: +${hint.penalty}s</p>`,
+        `<button id="btn-hint-more" class="btn-secondary" style="width:auto; padding:8px 16px; font-size:14px; margin-right:8px;">More</button>
+         <button id="btn-hint-done" class="btn-primary" style="width:auto; padding:8px 18px; font-size:14px;">Done</button>`
+      );
+      $("btn-hint-more").addEventListener("click", () => {
+        $("hint-more").classList.remove("hidden");
+        $("btn-hint-more").disabled = true;
+      });
+      $("btn-hint-done").addEventListener("click", closeModal);
+    }
+
+    function showSolutionAsPencilMarks() {
+      pushHistory();
+      for (let i = 0; i < 81; i++) {
+        if (state.board[i] === 0) state.notes[i] = [state.solution[i]];
+      }
+      addTimePenalty(300); // substantial penalty: +5:00
+      saveState();
+      renderGame();
+    }
+
+    function solveOneRandomCell() {
+      const candidates = [];
+      for (let i = 0; i < 81; i++) {
+        if (state.board[i] !== state.solution[i]) candidates.push(i);
+      }
+      if (!candidates.length) return;
+      const pick = candidates[Math.floor(Math.random() * candidates.length)];
+      pushHistory();
+      flaggedErrors.delete(pick);
+      state.notes[pick] = [];
+      state.board[pick] = state.solution[pick];
+      state.selected = pick;
+      addTimePenalty(60); // +1:00
+      if (state.board.every((v, idx) => v === state.solution[idx])) {
+        state.completed = true;
+        stats.won += 1;
+        const prev = stats.bestTimes[state.difficulty];
+        if (!prev || state.seconds < prev) stats.bestTimes[state.difficulty] = state.seconds;
+      }
+      saveState();
+      renderGame();
+    }
+
+    function checkEntries() {
+      const givenSet = new Set(state.givens);
+      flaggedErrors.clear();
+      for (let i = 0; i < 81; i++) {
+        if (!givenSet.has(i) && state.board[i] !== 0 && state.board[i] !== state.solution[i]) {
+          flaggedErrors.add(i);
+        }
+      }
+      if (flaggedErrors.size > 0) {
+        addTimePenalty(30);
+        renderGame();
+        openModal("Check Entries", `<p><strong>${flaggedErrors.size}</strong> incorrect entry(s) highlighted in red.</p><p style="font-size:12px; color:#64748b;">Time penalty added: +30s</p>`);
+      } else {
+        renderGame();
+        openModal("Check Entries", `<p>All placed entries so far are correct! No time penalty added.</p>`);
+      }
+    }
+
+    function undoUntilSolvable() {
+      if (isBoardSolvable(state.board)) {
+        openModal("Undo Until Solvable", "<p>All placed digits on the current board are already solvable.</p>");
+        return;
+      }
+      let undone = 0;
+      while (state.history.length > 0 && !isBoardSolvable(state.board)) {
+        state.redoStack.push(makeSnapshot());
+        const prev = state.history.pop();
+        state.board = prev.board;
+        state.notes = prev.notes;
+        state.selected = prev.selected;
+        state.completed = prev.completed;
+        undone += 1;
+      }
+      flaggedErrors.clear();
+      addTimePenalty(45);
+      saveState();
+      renderGame();
+      openModal("Undo Until Solvable", `<p>Rewound ${undone} move(s) to the most recent solvable board position. Pencil marks were left untouched.</p><p style="font-size:12px; color:#64748b;">Time penalty added: +45s</p>`);
+    }
+
+    function fillAllPencilMarks() {
+      const givenSet = new Set(state.givens);
+      let changed = false;
+      const nextNotes = state.notes.map((n) => [...n]);
+      for (let i = 0; i < 81; i++) {
+        if (givenSet.has(i) || state.board[i] !== 0) continue;
+        const cands = getCandidates(i);
+        if (nextNotes[i].join(",") !== cands.join(",")) {
+          nextNotes[i] = cands;
+          changed = true;
+        }
+      }
+      if (!changed) return;
+      pushHistory();
+      state.notes = nextNotes;
+      saveState();
+      renderGame();
+    }
+
+    function openHintMenu() {
+      if (state.paused || state.completed) return;
+      const checkBtnHtml = state.settings.showSolvable
+        ? ""
+        : `<button id="h-check" class="modal-choice"><span>Check Entries</span><span class="penalty">+30s if error</span></button>`;
+
+      openModal(
+        "Hints",
+        `<div class="modal-actions">
+          <button id="h-hint" class="modal-choice primary"><span>Hint</span><span class="penalty">+15s–45s</span></button>
+          <button id="h-fill-marks" class="modal-choice"><span>Fill in Pencil Marks</span><span class="penalty">No penalty</span></button>
+          <button id="h-one" class="modal-choice"><span>Solve One Cell</span><span class="penalty">+1:00</span></button>
+          ${checkBtnHtml}
+          <button id="h-undo-solv" class="modal-choice"><span>Undo Until Solvable</span><span class="penalty">+45s</span></button>
+          <button id="h-show-sol" class="modal-choice"><span>Show Solution</span><span class="penalty">+5:00</span></button>
+        </div>`,
+        `<button id="btn-modal-cancel" class="btn-secondary" style="width:auto; padding:8px 16px; font-size:14px;">Cancel</button>`
+      );
+
+      $("h-hint").addEventListener("click", () => { closeModal(); showHintModal(); });
+      $("h-fill-marks").addEventListener("click", () => { closeModal(); fillAllPencilMarks(); });
+      $("h-one").addEventListener("click", () => { closeModal(); solveOneRandomCell(); });
+      if (!state.settings.showSolvable && $("h-check")) {
+        $("h-check").addEventListener("click", () => { closeModal(); checkEntries(); });
+      }
+      $("h-undo-solv").addEventListener("click", () => { closeModal(); undoUntilSolvable(); });
+      $("h-show-sol").addEventListener("click", () => { closeModal(); showSolutionAsPencilMarks(); });
+      $("btn-modal-cancel").addEventListener("click", closeModal);
+    }
+
+    function openGameMenu() {
+      const hasBookmark = Boolean(state.bookmark);
+      openModal(
+        "Game Menu",
+        `<div class="modal-actions">
+          <button id="m-set-bm" class="modal-choice"><span>Set Bookmark</span><span class="penalty">Save spot</span></button>
+          <button id="m-ret-bm" class="modal-choice" ${hasBookmark ? "" : "disabled"}><span>Return to Bookmark</span><span class="penalty">${hasBookmark ? "Restore" : "None set"}</span></button>
+          <button id="m-save-exit" class="modal-choice primary"><span>Save Game and Exit</span><span class="penalty">To Menu</span></button>
+          <button id="m-exit" class="modal-choice"><span>Return to Main Menu</span></button>
+        </div>`,
+        `<button id="btn-modal-resume" class="btn-secondary" style="width:auto; padding:8px 16px; font-size:14px;">Resume Play</button>`
+      );
+
+      $("m-set-bm").addEventListener("click", () => {
+        state.bookmark = makeSnapshot();
+        saveState();
+        closeModal();
+      });
+      $("m-ret-bm").addEventListener("click", () => {
+        if (!state.bookmark) return;
+        pushHistory();
+        flaggedErrors.clear();
+        state.board = [...state.bookmark.board];
+        state.notes = state.bookmark.notes.map((n) => [...n]);
+        state.selected = state.bookmark.selected;
+        state.completed = state.bookmark.completed;
+        saveState();
+        renderGame();
+        closeModal();
+      });
+      $("m-save-exit").addEventListener("click", () => {
+        try {
+          localStorage.setItem(SAVED_GAME_KEY, JSON.stringify({ ...state, paused: false }));
+        } catch {}
+        closeModal();
+        setPaused(true);
+        showScreen("menu");
+      });
+      $("m-exit").addEventListener("click", () => {
+        closeModal();
+        setPaused(true);
+        showScreen("menu");
+      });
+      $("btn-modal-resume").addEventListener("click", () => {
+        closeModal();
+        setPaused(false);
+      });
     }
 
     function buildKeypads() {
@@ -977,37 +1297,62 @@
       }
     }
 
-    function openModal(title, html) {
+    function openModal(title, html, customFooterHtml = null) {
+      modalOpen = true;
+      syncTimer();
       $("modal-title").textContent = title;
       $("modal-body").innerHTML = html;
+      if (customFooterHtml !== null) {
+        $("modal-footer").innerHTML = customFooterHtml;
+      } else {
+        $("modal-footer").innerHTML = `<button id="btn-modal-close" class="btn-primary" style="width:auto; padding:9px 18px; font-size:15px;">Close</button>`;
+        $("btn-modal-close").addEventListener("click", closeModal);
+      }
       $("modal-backdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      modalOpen = false;
+      $("modal-backdrop").classList.remove("open");
+      syncTimer();
     }
 
     $("btn-toggle-diff").addEventListener("click", () => {
       const d = $("diff-drawer");
       d.style.display = d.style.display === "none" ? "block" : "none";
+      updateSavedGameButton();
     });
 
-    document.querySelectorAll(".diff-btn").forEach((btn) => {
+    $("btn-saved-game").addEventListener("click", () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(SAVED_GAME_KEY) || "null");
+        if (saved && Array.isArray(saved.board) && saved.board.length === 81) {
+          flaggedErrors.clear();
+          state = {
+            ...state,
+            ...saved,
+            notes: Array.isArray(saved.notes) ? saved.notes : Array.from({ length: 81 }, () => []),
+            history: Array.isArray(saved.history) ? saved.history : [],
+            redoStack: Array.isArray(saved.redoStack) ? saved.redoStack : [],
+            paused: false
+          };
+          saveState();
+          renderGame();
+          showScreen("game");
+        }
+      } catch {}
+    });
+
+    document.querySelectorAll(".diff-btn[data-diff]").forEach((btn) => {
       btn.addEventListener("click", () => startNewGame(btn.dataset.diff));
     });
 
-    $("btn-continue").addEventListener("click", () => {
-      state.paused = false;
-      renderGame();
-      showScreen("game");
-    });
-
-    $("btn-menu").addEventListener("click", () => {
-      setPaused(true);
-      $("btn-continue").style.display = state.completed ? "none" : "block";
-      showScreen("menu");
-    });
-
+    $("btn-menu").addEventListener("click", openGameMenu);
     $("btn-pause").addEventListener("click", () => setPaused(!state.paused));
     $("btn-resume").addEventListener("click", () => setPaused(false));
     $("btn-undo").addEventListener("click", undoMove);
     $("btn-redo").addEventListener("click", redoMove);
+    $("btn-hint").addEventListener("click", openHintMenu);
 
     $("btn-pencil").addEventListener("click", () => {
       if (state.paused) return;
@@ -1024,25 +1369,8 @@
       renderGame();
     });
 
-    $("btn-hint").addEventListener("click", () => {
-      if (state.paused || state.completed) return;
-      const i = state.selected;
-      if (state.board[i] === state.solution[i]) return;
-      pushHistory();
-      state.notes[i] = [];
-      state.board[i] = state.solution[i];
-      if (state.board.every((v, idx) => v === state.solution[idx])) {
-        state.completed = true;
-        stats.won += 1;
-        const prev = stats.bestTimes[state.difficulty];
-        if (!prev || state.seconds < prev) stats.bestTimes[state.difficulty] = state.seconds;
-      }
-      saveState();
-      renderGame();
-    });
-
     $("btn-learn").addEventListener("click", () => {
-      openModal("How to Play", "<p>Use the smaller <strong>Notes</strong> keypad at the top to toggle pencil marks, and the larger <strong>Digits</strong> keypad below it to fill squares. Matching numbers highlight in purple. Tap the same button again (or <strong>Off</strong>) to unselect.</p>");
+      openModal("How to Play", "<p>Use the smaller <strong>Notes</strong> keypad for pencil marks and the larger <strong>Digits</strong> keypad to place numbers. Matching numbers highlight in purple. Tap <strong>Hint</strong> for hints, pencil marks, checking entries, solving one cell, undoing until solvable, or viewing the solution. Tap <strong>Menu</strong> to bookmark or save your game.</p>");
     });
 
     $("btn-stats").addEventListener("click", () => {
@@ -1053,13 +1381,34 @@
     });
 
     $("btn-settings").addEventListener("click", () => {
-      openModal("Settings", `<label class="modal-row"><span>Highlight mistakes in red</span><input id="opt-errors" type="checkbox" ${state.settings.highlightErrors ? "checked" : ""} /></label>`);
-      $("opt-errors").onchange = (e) => { state.settings.highlightErrors = e.target.checked; saveState(); renderGame(); };
+      openModal(
+        "Settings",
+        `<label class="modal-row"><span>Show Solvable (auto-highlights errors & hides Check Entries)</span><input id="opt-solvable" type="checkbox" ${state.settings.showSolvable ? "checked" : ""} /></label>`
+      );
+      $("opt-solvable").onchange = (e) => {
+        state.settings.showSolvable = e.target.checked;
+        saveState();
+        renderGame();
+      };
     });
 
-    $("btn-modal-close").addEventListener("click", () => $("modal-backdrop").classList.remove("open"));
+    $("btn-modal-close").addEventListener("click", closeModal);
     $("modal-backdrop").addEventListener("click", (e) => {
-      if (e.target === $("modal-backdrop")) $("modal-backdrop").classList.remove("open");
+      if (e.target === $("modal-backdrop")) closeModal();
+    });
+
+    // Auto-pause clock when app/tab is hidden, locked, or put to sleep
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && $("screen-game").classList.contains("active")) {
+        saveState();
+      }
+      syncTimer();
+    });
+    window.addEventListener("pagehide", () => {
+      if ($("screen-game").classList.contains("active")) {
+        saveState();
+      }
+      syncTimer();
     });
 
     buildKeypads();
