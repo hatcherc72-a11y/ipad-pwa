@@ -81,6 +81,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: 12px;
       font-size: 13px;
       font-weight: 700;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
@@ -629,7 +630,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "spma_state_v7";
+    const STORAGE_KEY = "spma_state_v8";
     const SAVED_GAME_KEY = "spma_saved_game_v1";
     const STATS_KEY = "spma_stats_v1";
 
@@ -856,7 +857,6 @@
       $("btn-off").classList.toggle("active", state.selectedNumber === null && !state.pencilMode);
       $("btn-undo").disabled = state.history.length === 0 || state.paused;
 
-      // Redo appears only after Undo has been used (when redoStack is non-empty)
       const hasRedo = state.redoStack.length > 0;
       $("btn-redo").classList.toggle("hidden", !hasRedo);
       $("btn-redo").disabled = !hasRedo || state.paused;
@@ -944,6 +944,7 @@
         flaggedErrors.delete(cellIndex);
         state.notes[cellIndex] = [];
         state.board[cellIndex] = num;
+        clearConflictingNotes(cellIndex, num);
         if (state.board.every((v, idx) => v === state.solution[idx])) {
           state.completed = true;
           stats.won += 1;
@@ -1022,12 +1023,38 @@
       return res;
     }
 
+    function clearConflictingNotes(cellIndex, num) {
+      const r = Math.floor(cellIndex / 9);
+      const c = cellIndex % 9;
+      const boxR = Math.floor(r / 3) * 3;
+      const boxC = Math.floor(c / 3) * 3;
+
+      for (let i = 0; i < 9; i++) {
+        const rowIdx = r * 9 + i;
+        const colIdx = i * 9 + c;
+        if (state.notes[rowIdx].length) {
+          state.notes[rowIdx] = state.notes[rowIdx].filter((n) => n !== num);
+        }
+        if (state.notes[colIdx].length) {
+          state.notes[colIdx] = state.notes[colIdx].filter((n) => n !== num);
+        }
+      }
+
+      for (let dr = 0; dr < 3; dr++) {
+        for (let dc = 0; dc < 3; dc++) {
+          const boxIdx = (boxR + dr) * 9 + (boxC + dc);
+          if (state.notes[boxIdx].length) {
+            state.notes[boxIdx] = state.notes[boxIdx].filter((n) => n !== num);
+          }
+        }
+      }
+    }
+
     function computeHint() {
       const empties = [];
       for (let i = 0; i < 81; i++) if (state.board[i] === 0) empties.push(i);
       if (!empties.length) return null;
 
-      // 1. Check for Naked Single (easier technique -> +15s)
       for (const idx of empties) {
         const cands = getCandidates(idx);
         if (cands.length === 1) {
@@ -1042,7 +1069,6 @@
         }
       }
 
-      // 2. Check for Hidden Single (moderate technique -> +30s)
       for (const idx of empties) {
         const r = Math.floor(idx / 9), c = idx % 9;
         const cands = getCandidates(idx);
@@ -1070,7 +1096,6 @@
         }
       }
 
-      // 3. Fallback strategic hint (harder technique -> +45s)
       const pick = empties[0];
       const r = Math.floor(pick / 9) + 1, c = (pick % 9) + 1;
       return {
@@ -1107,7 +1132,7 @@
       for (let i = 0; i < 81; i++) {
         if (state.board[i] === 0) state.notes[i] = [state.solution[i]];
       }
-      addTimePenalty(300); // substantial penalty: +5:00
+      addTimePenalty(300);
       saveState();
       renderGame();
     }
@@ -1123,8 +1148,9 @@
       flaggedErrors.delete(pick);
       state.notes[pick] = [];
       state.board[pick] = state.solution[pick];
+      clearConflictingNotes(pick, state.solution[pick]);
       state.selected = pick;
-      addTimePenalty(60); // +1:00
+      addTimePenalty(60);
       if (state.board.every((v, idx) => v === state.solution[idx])) {
         state.completed = true;
         stats.won += 1;
@@ -1397,7 +1423,6 @@
       if (e.target === $("modal-backdrop")) closeModal();
     });
 
-    // Auto-pause clock when app/tab is hidden, locked, or put to sleep
     document.addEventListener("visibilitychange", () => {
       if (document.hidden && $("screen-game").classList.contains("active")) {
         saveState();
