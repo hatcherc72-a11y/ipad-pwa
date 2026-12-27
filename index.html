@@ -13,17 +13,19 @@
   <style>
     :root {
       --ink: #f8fafc;
-      --grid-frame: #1c1f24;
-      --grid-line: rgba(28, 31, 36, 0.72);
-      --cell-bg: rgba(118, 134, 156, 0.62);
-      --cell-alt: rgba(132, 148, 170, 0.66);
-      --cell-match: rgba(248, 250, 252, 0.34);
-      --cell-selected: rgba(255, 255, 255, 0.46);
-      --cell-error: rgba(220, 38, 38, 0.48);
-      --digit-ink: #f4f7fb;
-      --panel-bg: rgba(140, 145, 152, 0.86);
-      --pill-bg: linear-gradient(180deg, #ffffff 0%, #e6eaef 100%);
-      --pill-active: linear-gradient(180deg, #2d8a3e 0%, #1b692a 100%);
+      --grid-frame: #16191e;
+      --grid-line: #27303d;
+      --cell-solid: #7c90aa;
+      --cell-solid-alt: #899bb2;
+      --cell-match: #e5b94c;
+      --cell-match-ink: #111827;
+      --cell-selected: #bae6fd;
+      --cell-selected-ring: #0284c7;
+      --cell-error: #b91c1c;
+      --digit-ink: #f8fafc;
+      --panel-bg: #8d939c;
+      --pill-bg: linear-gradient(180deg, #ffffff 0%, #e4e8ee 100%);
+      --pill-active: linear-gradient(180deg, #2e8b3f 0%, #196627 100%);
     }
 
     * {
@@ -80,7 +82,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
       font-size: 13px;
       font-weight: 700;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
@@ -131,7 +132,7 @@
 
     .btn-primary, .btn-secondary {
       width: 100%;
-      border: 2px solid #1c1f24;
+      border: 2px solid #16191e;
       border-radius: 14px;
       padding: 13px 20px;
       font-size: 18px;
@@ -152,9 +153,9 @@
     }
 
     .drawer {
-      background: rgba(235, 240, 246, 0.94);
+      background: #eef2f6;
       color: #111827;
-      border: 2.5px solid #1c1f24;
+      border: 2.5px solid #16191e;
       border-radius: 14px;
       padding: 16px 18px;
       width: clamp(240px, 30vw, 320px);
@@ -175,7 +176,7 @@
     .diff-btn {
       padding: 10px 12px;
       border-radius: 10px;
-      border: 2px solid #1c1f24;
+      border: 2px solid #16191e;
       background: var(--pill-bg);
       color: #111827;
       font-weight: 700;
@@ -186,7 +187,7 @@
     .game-layout {
       flex: 1 1 auto;
       width: 100%;
-      max-width: 1060px;
+      max-width: 1120px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -197,7 +198,7 @@
 
     .board-column {
       flex: 0 0 auto;
-      width: min(65vw, 680px);
+      width: min(63vw, 680px);
       height: min(80vh, 660px);
       display: flex;
       flex-direction: column;
@@ -208,8 +209,8 @@
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      padding: 4px 10px 6px;
-      background: rgba(112, 128, 150, 0.78);
+      padding: 5px 12px 7px;
+      background: #7689a3;
       border: 3px solid var(--grid-frame);
       border-bottom: none;
       border-top-left-radius: 8px;
@@ -219,23 +220,12 @@
       font-weight: 600;
     }
 
-    .board-header .diff-label {
-      text-align: left;
-    }
-
-    .board-header .timer-label {
-      text-align: center;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .board-header .header-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 6px;
-    }
+    .board-header .diff-label { text-align: left; }
+    .board-header .timer-label { text-align: center; font-variant-numeric: tabular-nums; }
+    .board-header .header-actions { display: flex; justify-content: flex-end; gap: 6px; }
 
     .mini-ctrl {
-      border: 1.5px solid #1c1f24;
+      border: 1.5px solid #16191e;
       border-radius: 8px;
       background: var(--pill-bg);
       color: #111827;
@@ -252,7 +242,7 @@
 
     .board-panel {
       flex: 1;
-      background: var(--cell-bg);
+      background: var(--cell-solid);
       border: 3px solid var(--grid-frame);
       border-bottom-left-radius: 6px;
       border-bottom-right-radius: 6px;
@@ -267,6 +257,7 @@
       display: grid;
       grid-template-columns: repeat(9, 1fr);
       grid-template-rows: repeat(9, 1fr);
+      background: var(--cell-solid);
     }
 
     .board-grid.paused {
@@ -279,7 +270,7 @@
       position: absolute;
       inset: 0;
       z-index: 5;
-      background: rgba(24, 30, 38, 0.82);
+      background: rgba(22, 25, 30, 0.92);
       color: #ffffff;
       flex-direction: column;
       align-items: center;
@@ -287,14 +278,12 @@
       gap: 14px;
     }
 
-    .pause-overlay.open {
-      display: flex;
-    }
+    .pause-overlay.open { display: flex; }
 
     .cell {
       border-right: 1px solid var(--grid-line);
       border-bottom: 1px solid var(--grid-line);
-      background: var(--cell-bg);
+      background: var(--cell-solid);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -306,35 +295,35 @@
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
     }
 
+    .cell.box-alt {
+      background: var(--cell-solid-alt);
+    }
+
     .cell:nth-child(9n) { border-right: none; }
     .cell:nth-last-child(-n+9) { border-bottom: none; }
     .cell.box-right { border-right: 3px solid var(--grid-frame); }
     .cell.box-bottom { border-bottom: 3px solid var(--grid-frame); }
 
+    /* Distinct highlights: number match (amber/gold) vs selected cell (cyan-blue) */
     .cell.matched-num {
       background: var(--cell-match);
-      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.65);
+      color: var(--cell-match-ink);
+      text-shadow: none;
+      font-weight: 700;
     }
 
     .cell.selected {
       background: var(--cell-selected);
-      box-shadow: inset 0 0 0 2.5px #ffffff;
+      color: #0f172a;
+      text-shadow: none;
+      box-shadow: inset 0 0 0 3px var(--cell-selected-ring);
+      z-index: 2;
     }
 
     .cell.error {
       background: var(--cell-error);
-      color: #fff5f5;
-    }
-
-    .cell-color-dot {
-      position: absolute;
-      top: 4px;
-      right: 4px;
-      width: 11px;
-      height: 11px;
-      border-radius: 3px;
-      border: 1.5px solid #111827;
-      pointer-events: none;
+      color: #ffffff;
+      text-shadow: none;
     }
 
     .notes-grid {
@@ -345,9 +334,15 @@
       grid-template-rows: repeat(3, 1fr);
       font-size: clamp(9px, 1.25vw, 14px);
       font-weight: 600;
-      color: #f1f5f9;
+      color: #f8fafc;
       padding: 2px;
       text-shadow: 0 1px 1px rgba(0, 0, 0, 0.5);
+    }
+
+    .cell.matched-num .notes-grid,
+    .cell.selected .notes-grid {
+      color: #0f172a;
+      text-shadow: none;
     }
 
     .notes-grid span {
@@ -356,53 +351,50 @@
       justify-content: center;
     }
 
-    /* Right Side Panel — Matches Screenshot */
+    /* Larger Side Panel — Exact Screenshot Order & Proportions */
     .side-panel {
-      flex: 0 0 clamp(174px, 21vw, 224px);
+      flex: 0 0 clamp(216px, 26vw, 286px);
       height: min(80vh, 660px);
       background: var(--panel-bg);
       border: 3px solid var(--grid-frame);
-      border-radius: 14px;
-      padding: 10px 10px 12px;
+      border-radius: 16px;
+      padding: 12px 12px 14px;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 8px;
-      backdrop-filter: blur(6px);
+      gap: 10px;
     }
 
     .panel-brand {
       text-align: center;
-      font-size: clamp(18px, 2.1vw, 26px);
+      font-size: clamp(20px, 2.3vw, 29px);
       font-weight: 800;
       font-style: italic;
       color: #d63031;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 0 1px #ffffff;
       line-height: 1.05;
-      margin-bottom: 2px;
     }
 
     .pill-grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
+      gap: 8px;
     }
 
     .pill-btn {
-      height: 40px;
-      border-radius: 14px;
-      border: 2px solid #1c1f24;
+      height: clamp(44px, 5.6vh, 56px);
+      border-radius: 16px;
+      border: 2.5px solid #16191e;
       background: var(--pill-bg);
       color: #111827;
-      font-size: 19px;
+      font-size: clamp(19px, 2.2vw, 24px);
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.85);
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
     }
 
     .pill-btn.selected-num,
@@ -412,30 +404,22 @@
       border-color: #111827;
     }
 
-    .swatch-inner {
-      width: 18px;
-      height: 14px;
-      border-radius: 3px;
-      border: 1.5px solid #111827;
-    }
-
     .action-grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 7px;
-      margin-top: auto;
+      gap: 8px;
     }
 
     .action-pill {
-      height: 42px;
-      border-radius: 14px;
-      border: 2px solid #1c1f24;
+      height: clamp(44px, 5.6vh, 56px);
+      border-radius: 16px;
+      border: 2.5px solid #16191e;
       background: var(--pill-bg);
       color: #111827;
-      font-size: 16px;
+      font-size: clamp(16px, 1.9vw, 21px);
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
 
     .action-pill.active {
@@ -443,10 +427,9 @@
       color: #ffffff;
     }
 
-    .action-pill:disabled,
-    .pill-btn:disabled {
-      background: #8f959e;
-      color: #5b6169;
+    .action-pill:disabled {
+      background: #7c828a;
+      color: #4b525c;
       border-color: #374151;
       box-shadow: none;
       cursor: default;
@@ -464,9 +447,7 @@
       padding: 16px;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-card {
       width: min(500px, 94vw);
@@ -474,7 +455,7 @@
       overflow-y: auto;
       background: #f8fafc;
       color: #0f172a;
-      border: 2.5px solid #1c1f24;
+      border: 2.5px solid #16191e;
       border-radius: 14px;
       padding: 20px;
     }
@@ -488,21 +469,10 @@
     }
 
     @media (orientation: portrait) {
-      .menu-stage {
-        flex-direction: column;
-        justify-content: center;
-      }
-      .game-layout {
-        flex-direction: column;
-      }
-      .board-column {
-        width: min(94vw, 560px);
-        height: min(102vw, 600px);
-      }
-      .side-panel {
-        width: min(94vw, 560px);
-        height: auto;
-      }
+      .menu-stage { flex-direction: column; justify-content: center; }
+      .game-layout { flex-direction: column; }
+      .board-column { width: min(94vw, 560px); height: min(100vw, 580px); }
+      .side-panel { width: min(94vw, 560px); height: auto; }
     }
   </style>
 </head>
@@ -567,12 +537,12 @@
       <aside class="side-panel" aria-label="Keypad and controls">
         <div class="panel-brand">Sudoku pour<br />mon amour</div>
 
-        <div id="numpad" class="pill-grid-3"></div>
-        <div id="colorpad" class="pill-grid-3"></div>
+        <div id="numpad-top" class="pill-grid-3"></div>
+        <div id="numpad-bottom" class="pill-grid-3"></div>
 
         <div class="action-grid-2">
           <button id="btn-pencil" class="action-pill">Pencil</button>
-          <button id="btn-digits" class="action-pill active">Digits</button>
+          <button id="btn-off" class="action-pill">Off</button>
           <button id="btn-undo" class="action-pill" disabled>Undo</button>
           <button id="btn-hint" class="action-pill">Hint</button>
           <button id="btn-redo" class="action-pill" disabled>Redo</button>
@@ -594,14 +564,8 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "spma_state_v3";
+    const STORAGE_KEY = "spma_state_v4";
     const STATS_KEY = "spma_stats_v1";
-
-    const SWATCHES = [
-      "#8b5cf6", "#22c55e", "#f472b6",
-      "#60a5fa", "#f9abcc", "#fde047",
-      "#38bdf8"
-    ];
 
     const BASE_SOLUTION = [
       5,3,4,6,7,8,9,1,2,
@@ -623,14 +587,11 @@
       givens: [],
       board: Array(81).fill(0),
       notes: Array.from({ length: 81 }, () => []),
-      colors: Array(81).fill(null),
       history: [],
       redoStack: [],
       selected: 0,
       selectedNumber: null,
-      selectedColor: null,
       pencilMode: false,
-      colorMode: false,
       paused: false,
       mistakes: 0,
       seconds: 0,
@@ -674,7 +635,6 @@
       return {
         board: [...state.board],
         notes: state.notes.map((n) => [...n]),
-        colors: [...state.colors],
         mistakes: state.mistakes,
         selected: state.selected,
         completed: state.completed
@@ -703,7 +663,6 @@
             ...state,
             ...st,
             notes: Array.isArray(st.notes) && st.notes.length === 81 ? st.notes : Array.from({ length: 81 }, () => []),
-            colors: Array.isArray(st.colors) && st.colors.length === 81 ? st.colors : Array(81).fill(null),
             history: Array.isArray(st.history) ? st.history : [],
             redoStack: Array.isArray(st.redoStack) ? st.redoStack : [],
             paused: false
@@ -767,14 +726,11 @@
       state.givens = puzzle.givens;
       state.board = puzzle.board;
       state.notes = Array.from({ length: 81 }, () => []);
-      state.colors = Array(81).fill(null);
       state.history = [];
       state.redoStack = [];
       state.selected = puzzle.givens[0] || 0;
       state.selectedNumber = null;
-      state.selectedColor = null;
       state.pencilMode = false;
-      state.colorMode = false;
       state.paused = false;
       state.mistakes = 0;
       state.seconds = 0;
@@ -793,8 +749,8 @@
       $("label-diff").textContent = state.difficulty;
       $("label-mistakes").textContent = `${state.mistakes}/3`;
       $("label-timer").textContent = formatTime(state.seconds);
-      $("btn-pencil").classList.toggle("active", state.pencilMode && !state.colorMode);
-      $("btn-digits").classList.toggle("active", !state.pencilMode && !state.colorMode);
+      $("btn-pencil").classList.toggle("active", state.pencilMode);
+      $("btn-off").classList.toggle("active", state.selectedNumber === null && !state.pencilMode);
       $("btn-undo").disabled = state.history.length === 0 || state.paused;
       $("btn-redo").disabled = state.redoStack.length === 0 || state.paused;
       $("pause-overlay").classList.toggle("open", state.paused);
@@ -805,10 +761,6 @@
       document.querySelectorAll(".num-btn").forEach((btn) => {
         btn.classList.toggle("selected-num", state.selectedNumber === Number(btn.dataset.num));
       });
-      document.querySelectorAll(".swatch-btn").forEach((btn) => {
-        btn.classList.toggle("active", state.colorMode && state.selectedColor === btn.dataset.color);
-      });
-      $("btn-blank-mode").classList.toggle("active", state.colorMode && state.selectedColor === null);
 
       const grid = $("board-grid");
       grid.innerHTML = "";
@@ -817,13 +769,14 @@
         const cell = document.createElement("div");
         cell.className = "cell";
         const r = Math.floor(i / 9), c = i % 9;
+        const boxIdx = Math.floor(r / 3) * 3 + Math.floor(c / 3);
+        if (boxIdx % 2 === 1) cell.classList.add("box-alt");
         if (c === 2 || c === 5) cell.classList.add("box-right");
         if (r === 2 || r === 5) cell.classList.add("box-bottom");
 
         const val = state.board[i];
         const isGiven = givenSet.has(i);
 
-        // Highlight ONLY matching already-entered numbers (no row/col/box cross-hatch)
         if (highlightValue && val === highlightValue) {
           cell.classList.add("matched-num");
         }
@@ -846,23 +799,9 @@
           cell.appendChild(notesEl);
         }
 
-        if (state.colors[i]) {
-          const dot = document.createElement("span");
-          dot.className = "cell-color-dot";
-          dot.style.background = state.colors[i];
-          cell.appendChild(dot);
-        }
-
         cell.addEventListener("click", () => {
           if (state.paused) return;
           state.selected = i;
-          if (state.colorMode) {
-            pushHistory();
-            state.colors[i] = state.selectedColor;
-            saveState();
-            renderGame();
-            return;
-          }
           if (state.selectedNumber !== null) {
             applyNumberToCell(i, state.selectedNumber);
           } else {
@@ -919,7 +858,6 @@
 
     function toggleKeypadNumber(num) {
       if (state.paused) return;
-      state.colorMode = false;
       state.selectedNumber = state.selectedNumber === num ? null : num;
       saveState();
       renderGame();
@@ -931,7 +869,6 @@
       const prev = state.history.pop();
       state.board = prev.board;
       state.notes = prev.notes;
-      state.colors = prev.colors;
       state.mistakes = prev.mistakes;
       state.selected = prev.selected;
       state.completed = prev.completed;
@@ -945,7 +882,6 @@
       const next = state.redoStack.pop();
       state.board = next.board;
       state.notes = next.notes;
-      state.colors = next.colors;
       state.mistakes = next.mistakes;
       state.selected = next.selected;
       state.completed = next.completed;
@@ -953,66 +889,19 @@
       renderGame();
     }
 
-    function buildPads() {
-      const numpad = $("numpad");
-      numpad.innerHTML = "";
-      for (let n = 1; n <= 9; n++) {
-        const b = document.createElement("button");
-        b.className = "pill-btn num-btn";
-        b.dataset.num = String(n);
-        b.textContent = n;
-        b.addEventListener("click", () => toggleKeypadNumber(n));
-        numpad.appendChild(b);
-      }
-
-      const colorpad = $("colorpad");
-      colorpad.innerHTML = "";
-      SWATCHES.forEach((hex) => {
-        const b = document.createElement("button");
-        b.className = "pill-btn swatch-btn";
-        b.dataset.color = hex;
-        b.innerHTML = `<span class="swatch-inner" style="background:${hex}"></span>`;
-        b.addEventListener("click", () => {
-          if (state.paused) return;
-          state.selectedNumber = null;
-          state.colorMode = true;
-          state.selectedColor = state.selectedColor === hex ? null : hex;
-          renderGame();
-        });
-        colorpad.appendChild(b);
+    function buildKeypads() {
+      ["numpad-top", "numpad-bottom"].forEach((id) => {
+        const pad = $(id);
+        pad.innerHTML = "";
+        for (let n = 1; n <= 9; n++) {
+          const b = document.createElement("button");
+          b.className = "pill-btn num-btn";
+          b.dataset.num = String(n);
+          b.textContent = n;
+          b.addEventListener("click", () => toggleKeypadNumber(n));
+          pad.appendChild(b);
+        }
       });
-
-      const blankBtn = document.createElement("button");
-      blankBtn.id = "btn-blank-mode";
-      blankBtn.className = "pill-btn";
-      blankBtn.textContent = "_";
-      blankBtn.title = "Clear color marker";
-      blankBtn.addEventListener("click", () => {
-        if (state.paused) return;
-        state.selectedNumber = null;
-        state.colorMode = !state.colorMode || state.selectedColor !== null;
-        state.selectedColor = null;
-        renderGame();
-      });
-      colorpad.appendChild(blankBtn);
-
-      const eraseBtn = document.createElement("button");
-      eraseBtn.className = "pill-btn";
-      eraseBtn.textContent = "X";
-      eraseBtn.title = "Erase cell";
-      eraseBtn.addEventListener("click", () => {
-        if (state.paused || state.completed) return;
-        const i = state.selected;
-        if (new Set(state.givens).has(i)) return;
-        if (state.board[i] === 0 && (!state.notes[i] || !state.notes[i].length) && !state.colors[i]) return;
-        pushHistory();
-        state.board[i] = 0;
-        state.notes[i] = [];
-        state.colors[i] = null;
-        saveState();
-        renderGame();
-      });
-      colorpad.appendChild(eraseBtn);
     }
 
     function openModal(title, html) {
@@ -1049,15 +938,15 @@
 
     $("btn-pencil").addEventListener("click", () => {
       if (state.paused) return;
-      state.colorMode = false;
-      state.pencilMode = true;
+      state.pencilMode = !state.pencilMode;
       renderGame();
     });
 
-    $("btn-digits").addEventListener("click", () => {
+    $("btn-off").addEventListener("click", () => {
       if (state.paused) return;
-      state.colorMode = false;
+      state.selectedNumber = null;
       state.pencilMode = false;
+      saveState();
       renderGame();
     });
 
@@ -1079,7 +968,7 @@
     });
 
     $("btn-learn").addEventListener("click", () => {
-      openModal("How to Play", "<p>Tap a digit pill to highlight matching numbers and fill any squares you tap. Tap the digit again to unselect. Use <strong>Pencil</strong> for notes, swatches for color markers, and <strong>Undo</strong>/<strong>Redo</strong> to step through moves.</p>");
+      openModal("How to Play", "<p>Tap a digit pill to highlight matching numbers in gold and fill any squares you tap. Tap the digit again (or <strong>Off</strong>) to unselect. Use <strong>Pencil</strong> for notes and <strong>Undo</strong>/<strong>Redo</strong> to step through moves.</p>");
     });
 
     $("btn-stats").addEventListener("click", () => {
@@ -1099,7 +988,7 @@
       if (e.target === $("modal-backdrop")) $("modal-backdrop").classList.remove("open");
     });
 
-    buildPads();
+    buildKeypads();
     loadSaved();
 
     if ("serviceWorker" in navigator) {
