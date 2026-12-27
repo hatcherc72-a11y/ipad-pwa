@@ -17,14 +17,15 @@
       --grid-line: #27303d;
       --cell-solid: #7c90aa;
       --cell-solid-alt: #899bb2;
-      --cell-match: #e5b94c;
-      --cell-match-ink: #111827;
+      --cell-match: #9333ea;
+      --cell-match-ink: #ffffff;
       --cell-selected: #bae6fd;
       --cell-selected-ring: #0284c7;
       --cell-error: #b91c1c;
       --digit-ink: #f8fafc;
       --panel-bg: #8d939c;
       --pill-bg: linear-gradient(180deg, #ffffff 0%, #e4e8ee 100%);
+      --pill-note-bg: linear-gradient(180deg, #f3f4f6 0%, #d1d5db 100%);
       --pill-active: linear-gradient(180deg, #2e8b3f 0%, #196627 100%);
     }
 
@@ -231,7 +232,7 @@
       color: #111827;
       font-size: 12px;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 4px 10px;
       cursor: pointer;
     }
 
@@ -304,11 +305,11 @@
     .cell.box-right { border-right: 3px solid var(--grid-frame); }
     .cell.box-bottom { border-bottom: 3px solid var(--grid-frame); }
 
-    /* Distinct highlights: number match (amber/gold) vs selected cell (cyan-blue) */
+    /* Distinct highlights: number match (purple) vs selected cell (cyan-blue) */
     .cell.matched-num {
       background: var(--cell-match);
       color: var(--cell-match-ink);
-      text-shadow: none;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
       font-weight: 700;
     }
 
@@ -326,20 +327,25 @@
       text-shadow: none;
     }
 
+    /* Larger, clearer grid note numbers */
     .notes-grid {
       width: 100%;
       height: 100%;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       grid-template-rows: repeat(3, 1fr);
-      font-size: clamp(9px, 1.25vw, 14px);
-      font-weight: 600;
+      font-size: clamp(12px, 1.85vw, 20px);
+      font-weight: 700;
       color: #f8fafc;
+      line-height: 1;
       padding: 2px;
-      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.5);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
     }
 
-    .cell.matched-num .notes-grid,
+    .cell.matched-num .notes-grid {
+      color: #ffffff;
+    }
+
     .cell.selected .notes-grid {
       color: #0f172a;
       text-shadow: none;
@@ -351,7 +357,7 @@
       justify-content: center;
     }
 
-    /* Larger Side Panel — Exact Screenshot Order & Proportions */
+    /* Side Panel */
     .side-panel {
       flex: 0 0 clamp(216px, 26vw, 286px);
       height: min(80vh, 660px);
@@ -363,7 +369,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .panel-brand {
@@ -376,29 +382,73 @@
       line-height: 1.05;
     }
 
+    .pad-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .pad-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #1f2937;
+      text-align: center;
+    }
+
+    .pad-divider {
+      height: 2px;
+      background: rgba(22, 25, 30, 0.3);
+      border-radius: 2px;
+      margin: 2px 4px;
+    }
+
     .pill-grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 7px;
     }
 
-    .pill-btn {
-      height: clamp(44px, 5.6vh, 56px);
-      border-radius: 16px;
-      border: 2.5px solid #16191e;
-      background: var(--pill-bg);
-      color: #111827;
-      font-size: clamp(19px, 2.2vw, 24px);
+    /* Top Notes Keypad — smaller, clearly distinct */
+    .note-btn {
+      height: clamp(32px, 4.1vh, 40px);
+      border-radius: 11px;
+      border: 2px solid #374151;
+      background: var(--pill-note-bg);
+      color: #1f2937;
+      font-size: clamp(14px, 1.6vw, 17px);
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.7);
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .pill-btn.selected-num,
-    .pill-btn.active {
+    .note-btn.selected-num {
+      background: var(--pill-active);
+      color: #ffffff;
+      border-color: #111827;
+    }
+
+    /* Middle Digits Keypad — larger, primary */
+    .digit-btn {
+      height: clamp(46px, 5.9vh, 58px);
+      border-radius: 16px;
+      border: 2.5px solid #16191e;
+      background: var(--pill-bg);
+      color: #111827;
+      font-size: clamp(22px, 2.5vw, 28px);
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .digit-btn.selected-num {
       background: var(--pill-active);
       color: #ffffff;
       border-color: #111827;
@@ -411,12 +461,12 @@
     }
 
     .action-pill {
-      height: clamp(44px, 5.6vh, 56px);
-      border-radius: 16px;
+      height: clamp(42px, 5.2vh, 52px);
+      border-radius: 14px;
       border: 2.5px solid #16191e;
       background: var(--pill-bg);
       color: #111827;
-      font-size: clamp(16px, 1.9vw, 21px);
+      font-size: clamp(15px, 1.8vw, 20px);
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.85);
@@ -520,7 +570,6 @@
           <span id="label-diff" class="diff-label">Difficult</span>
           <span id="label-timer" class="timer-label">Time: 0:00</span>
           <div class="header-actions">
-            <span id="label-mistakes" class="mini-ctrl" style="cursor:default;">0/3</span>
             <button id="btn-pause" class="mini-ctrl">Pause</button>
           </div>
         </div>
@@ -537,8 +586,17 @@
       <aside class="side-panel" aria-label="Keypad and controls">
         <div class="panel-brand">Sudoku pour<br />mon amour</div>
 
-        <div id="numpad-top" class="pill-grid-3"></div>
-        <div id="numpad-bottom" class="pill-grid-3"></div>
+        <div class="pad-group">
+          <div class="pad-label">Notes</div>
+          <div id="numpad-notes" class="pill-grid-3"></div>
+        </div>
+
+        <div class="pad-divider"></div>
+
+        <div class="pad-group">
+          <div class="pad-label">Digits</div>
+          <div id="numpad-digits" class="pill-grid-3"></div>
+        </div>
 
         <div class="action-grid-2">
           <button id="btn-pencil" class="action-pill">Pencil</button>
@@ -564,7 +622,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "spma_state_v4";
+    const STORAGE_KEY = "spma_state_v5";
     const STATS_KEY = "spma_stats_v1";
 
     const BASE_SOLUTION = [
@@ -593,7 +651,6 @@
       selectedNumber: null,
       pencilMode: false,
       paused: false,
-      mistakes: 0,
       seconds: 0,
       completed: false,
       settings: { highlightErrors: true }
@@ -635,7 +692,6 @@
       return {
         board: [...state.board],
         notes: state.notes.map((n) => [...n]),
-        mistakes: state.mistakes,
         selected: state.selected,
         completed: state.completed
       };
@@ -732,7 +788,6 @@
       state.selectedNumber = null;
       state.pencilMode = false;
       state.paused = false;
-      state.mistakes = 0;
       state.seconds = 0;
       state.completed = false;
       stats.played += 1;
@@ -747,7 +802,6 @@
       const highlightValue = state.selectedNumber !== null ? state.selectedNumber : state.board[sel];
 
       $("label-diff").textContent = state.difficulty;
-      $("label-mistakes").textContent = `${state.mistakes}/3`;
       $("label-timer").textContent = formatTime(state.seconds);
       $("btn-pencil").classList.toggle("active", state.pencilMode);
       $("btn-off").classList.toggle("active", state.selectedNumber === null && !state.pencilMode);
@@ -758,8 +812,11 @@
       $("btn-pause").classList.toggle("active", state.paused);
       $("btn-pause").textContent = state.paused ? "Resume" : "Pause";
 
-      document.querySelectorAll(".num-btn").forEach((btn) => {
-        btn.classList.toggle("selected-num", state.selectedNumber === Number(btn.dataset.num));
+      document.querySelectorAll(".note-btn").forEach((btn) => {
+        btn.classList.toggle("selected-num", state.pencilMode && state.selectedNumber === Number(btn.dataset.num));
+      });
+      document.querySelectorAll(".digit-btn").forEach((btn) => {
+        btn.classList.toggle("selected-num", !state.pencilMode && state.selectedNumber === Number(btn.dataset.num));
       });
 
       const grid = $("board-grid");
@@ -833,15 +890,7 @@
         pushHistory();
         state.notes[cellIndex] = [];
         state.board[cellIndex] = num;
-        if (num !== state.solution[cellIndex]) {
-          state.mistakes += 1;
-          if (state.mistakes >= 3) {
-            saveState();
-            renderGame();
-            openModal("Out of Mistakes", "<p>You reached 3 mistakes. Use <strong>Undo</strong> or start a new board.</p>");
-            return;
-          }
-        } else if (state.board.every((v, idx) => v === state.solution[idx])) {
+        if (state.board.every((v, idx) => v === state.solution[idx])) {
           state.completed = true;
           stats.won += 1;
           const prev = stats.bestTimes[state.difficulty];
@@ -856,9 +905,26 @@
       renderGame();
     }
 
-    function toggleKeypadNumber(num) {
+    function selectNoteNumber(num) {
       if (state.paused) return;
-      state.selectedNumber = state.selectedNumber === num ? null : num;
+      if (state.pencilMode && state.selectedNumber === num) {
+        state.selectedNumber = null;
+      } else {
+        state.pencilMode = true;
+        state.selectedNumber = num;
+      }
+      saveState();
+      renderGame();
+    }
+
+    function selectDigitNumber(num) {
+      if (state.paused) return;
+      if (!state.pencilMode && state.selectedNumber === num) {
+        state.selectedNumber = null;
+      } else {
+        state.pencilMode = false;
+        state.selectedNumber = num;
+      }
       saveState();
       renderGame();
     }
@@ -869,7 +935,6 @@
       const prev = state.history.pop();
       state.board = prev.board;
       state.notes = prev.notes;
-      state.mistakes = prev.mistakes;
       state.selected = prev.selected;
       state.completed = prev.completed;
       saveState();
@@ -882,7 +947,6 @@
       const next = state.redoStack.pop();
       state.board = next.board;
       state.notes = next.notes;
-      state.mistakes = next.mistakes;
       state.selected = next.selected;
       state.completed = next.completed;
       saveState();
@@ -890,18 +954,27 @@
     }
 
     function buildKeypads() {
-      ["numpad-top", "numpad-bottom"].forEach((id) => {
-        const pad = $(id);
-        pad.innerHTML = "";
-        for (let n = 1; n <= 9; n++) {
-          const b = document.createElement("button");
-          b.className = "pill-btn num-btn";
-          b.dataset.num = String(n);
-          b.textContent = n;
-          b.addEventListener("click", () => toggleKeypadNumber(n));
-          pad.appendChild(b);
-        }
-      });
+      const notesPad = $("numpad-notes");
+      notesPad.innerHTML = "";
+      for (let n = 1; n <= 9; n++) {
+        const b = document.createElement("button");
+        b.className = "note-btn";
+        b.dataset.num = String(n);
+        b.textContent = n;
+        b.addEventListener("click", () => selectNoteNumber(n));
+        notesPad.appendChild(b);
+      }
+
+      const digitsPad = $("numpad-digits");
+      digitsPad.innerHTML = "";
+      for (let n = 1; n <= 9; n++) {
+        const b = document.createElement("button");
+        b.className = "digit-btn";
+        b.dataset.num = String(n);
+        b.textContent = n;
+        b.addEventListener("click", () => selectDigitNumber(n));
+        digitsPad.appendChild(b);
+      }
     }
 
     function openModal(title, html) {
@@ -939,6 +1012,7 @@
     $("btn-pencil").addEventListener("click", () => {
       if (state.paused) return;
       state.pencilMode = !state.pencilMode;
+      saveState();
       renderGame();
     });
 
@@ -968,7 +1042,7 @@
     });
 
     $("btn-learn").addEventListener("click", () => {
-      openModal("How to Play", "<p>Tap a digit pill to highlight matching numbers in gold and fill any squares you tap. Tap the digit again (or <strong>Off</strong>) to unselect. Use <strong>Pencil</strong> for notes and <strong>Undo</strong>/<strong>Redo</strong> to step through moves.</p>");
+      openModal("How to Play", "<p>Use the smaller <strong>Notes</strong> keypad at the top to toggle pencil marks, and the larger <strong>Digits</strong> keypad below it to fill squares. Matching numbers highlight in purple. Tap the same button again (or <strong>Off</strong>) to unselect.</p>");
     });
 
     $("btn-stats").addEventListener("click", () => {
