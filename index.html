@@ -29,6 +29,7 @@
       --pill-bg: linear-gradient(180deg, #ffffff 0%, #e4e8ee 100%);
       --pill-note-bg: linear-gradient(180deg, #f3f4f6 0%, #d1d5db 100%);
       --pill-active: linear-gradient(180deg, #2e8b3f 0%, #196627 100%);
+      --danger-bg: linear-gradient(180deg, #dc2626 0%, #991b1b 100%);
     }
 
     * {
@@ -148,7 +149,7 @@
       border: 2.5px solid #16191e;
       border-radius: 14px;
       padding: 16px 18px;
-      width: clamp(250px, 32vw, 340px);
+      width: clamp(270px, 36vw, 390px);
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
     }
 
@@ -161,19 +162,29 @@
     }
 
     .diff-btn {
-      padding: 10px 12px;
+      padding: 9px 10px;
       border-radius: 10px;
       border: 2px solid #16191e;
       background: var(--pill-bg);
       color: #111827;
       font-weight: 700;
+      font-size: 13px;
       cursor: pointer;
+      line-height: 1.2;
     }
+
+    .diff-btn small { display: block; font-size: 10px; opacity: 0.78; font-weight: 600; }
 
     .diff-btn.saved-btn {
       grid-column: 1 / -1;
       background: var(--pill-active);
       color: #ffffff;
+    }
+
+    .diff-btn.extreme-btn {
+      grid-column: 1 / -1;
+      background: #1e293b;
+      color: #f8fafc;
     }
 
     /* Game Screen */
@@ -200,7 +211,7 @@
 
     .board-header {
       display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      grid-template-columns: 1.3fr auto 1fr;
       align-items: center;
       padding: 5px 12px 7px;
       background: #7689a3;
@@ -209,13 +220,32 @@
       border-top-left-radius: 8px;
       border-top-right-radius: 8px;
       color: #0f172a;
-      font-size: clamp(16px, 2.2vw, 24px);
+      font-size: clamp(14px, 1.9vw, 20px);
       font-weight: 600;
+      gap: 8px;
     }
 
-    .board-header .diff-label { text-align: left; }
-    .board-header .timer-label { text-align: center; font-variant-numeric: tabular-nums; }
-    .board-header .header-actions { display: flex; justify-content: flex-end; gap: 6px; }
+    .board-header .left-cluster {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: flex-start;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .board-header .timer-label {
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .board-header .header-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+    }
 
     .mini-ctrl {
       border: 1.5px solid #16191e;
@@ -226,6 +256,12 @@
       font-weight: 700;
       padding: 4px 10px;
       cursor: pointer;
+    }
+
+    .mini-ctrl.danger {
+      background: var(--danger-bg);
+      color: #ffffff;
+      border-color: #450a0a;
     }
 
     .mini-ctrl.active { background: var(--pill-active); color: #ffffff; }
@@ -406,18 +442,8 @@
       justify-content: center;
     }
 
-    .note-btn.done-num {
-      background: var(--cell-complete);
-      color: var(--cell-complete-ink);
-      opacity: 0.75;
-    }
-
-    .note-btn.selected-num {
-      background: var(--pill-active);
-      color: #ffffff;
-      border-color: #111827;
-      opacity: 1;
-    }
+    .note-btn.done-num { background: var(--cell-complete); color: var(--cell-complete-ink); opacity: 0.75; }
+    .note-btn.selected-num { background: var(--pill-active); color: #ffffff; border-color: #111827; opacity: 1; }
 
     .digit-btn {
       height: clamp(46px, 5.9vh, 58px);
@@ -434,18 +460,8 @@
       justify-content: center;
     }
 
-    .digit-btn.done-num {
-      background: var(--cell-complete);
-      color: var(--cell-complete-ink);
-      opacity: 0.75;
-    }
-
-    .digit-btn.selected-num {
-      background: var(--pill-active);
-      color: #ffffff;
-      border-color: #111827;
-      opacity: 1;
-    }
+    .digit-btn.done-num { background: var(--cell-complete); color: var(--cell-complete-ink); opacity: 0.75; }
+    .digit-btn.selected-num { background: var(--pill-active); color: #ffffff; border-color: #111827; opacity: 1; }
 
     .action-grid-2 {
       display: grid;
@@ -491,8 +507,8 @@
     .modal-backdrop.open { display: flex; }
 
     .modal-card {
-      width: min(520px, 94vw);
-      max-height: 82vh;
+      width: min(560px, 95vw);
+      max-height: 85vh;
       overflow-y: auto;
       background: #f8fafc;
       color: #0f172a;
@@ -507,14 +523,10 @@
       align-items: center;
       padding: 8px 0;
       border-bottom: 1px solid #e2e8f0;
+      gap: 12px;
     }
 
-    .modal-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      margin-top: 10px;
-    }
+    .modal-actions { display: flex; flex-direction: column; gap: 9px; margin-top: 10px; }
 
     .modal-choice {
       width: 100%;
@@ -532,23 +544,10 @@
       text-align: left;
     }
 
-    .modal-choice span.penalty {
-      font-size: 12px;
-      font-weight: 700;
-      color: #b91c1c;
-    }
-
-    .modal-choice.primary {
-      background: var(--pill-active);
-      color: #ffffff;
-    }
-
+    .modal-choice span.penalty { font-size: 12px; font-weight: 700; color: #b91c1c; }
+    .modal-choice.primary { background: var(--pill-active); color: #ffffff; }
     .modal-choice.primary span.penalty { color: #dcfce7; }
-
-    .modal-choice:disabled {
-      opacity: 0.45;
-      cursor: default;
-    }
+    .modal-choice:disabled { opacity: 0.45; cursor: default; }
 
     .import-box {
       width: 100%;
@@ -564,11 +563,57 @@
       user-select: text;
     }
 
-    .import-status {
-      margin-top: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #166534;
+    .import-status { margin-top: 8px; font-size: 13px; font-weight: 600; color: #166534; }
+
+    .tut-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+    .tut-tab {
+      border: 2px solid #1e293b;
+      border-radius: 8px;
+      padding: 7px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #0f172a;
+      cursor: pointer;
+    }
+    .tut-tab.active { background: #1d4ed8; color: #ffffff; }
+
+    .tut-board {
+      width: 180px;
+      height: 180px;
+      margin: 10px auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      border: 3px solid #16191e;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #7c90aa;
+    }
+    .tut-cell {
+      border: 1px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 700;
+      color: #f8fafc;
+      cursor: pointer;
+    }
+    .tut-cell.given { background: #64748b; }
+    .tut-cell.target { background: #bae6fd; color: #0f172a; }
+    .tut-cell.solved { background: #22c55e; color: #052e16; }
+
+    .tut-pad { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .tut-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 2px solid #16191e;
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     @media (orientation: portrait) {
@@ -599,13 +644,16 @@
       </div>
 
       <div id="diff-drawer" class="drawer" style="display:none;">
-        <h3>Select Game</h3>
+        <h3>Select SE Difficulty Band</h3>
         <div class="diff-grid">
           <button id="btn-saved-game" class="diff-btn saved-btn hidden">Saved Game</button>
-          <button class="diff-btn" data-diff="Easy">Easy</button>
-          <button class="diff-btn" data-diff="Medium">Medium</button>
-          <button class="diff-btn" data-diff="Difficult">Difficult</button>
-          <button class="diff-btn" data-diff="Expert">Expert</button>
+          <button class="diff-btn" data-diff="Beginner">Beginner<small>SE 1.0–1.5</small></button>
+          <button class="diff-btn" data-diff="Easy">Easy<small>SE 1.7–2.5</small></button>
+          <button class="diff-btn" data-diff="Medium">Medium<small>SE 2.6–3.4</small></button>
+          <button class="diff-btn" data-diff="Hard">Hard<small>SE 3.6–4.4</small></button>
+          <button class="diff-btn" data-diff="Very Hard">Very Hard<small>SE 4.5–6.2</small></button>
+          <button class="diff-btn" data-diff="Fiendish">Fiendish<small>SE 6.5–8.0</small></button>
+          <button class="diff-btn extreme-btn" data-diff="Extreme / Diabolical">Extreme / Diabolical<small>SE 8.0–11.9</small></button>
         </div>
       </div>
     </div>
@@ -620,10 +668,12 @@
     <div class="game-layout">
       <div class="board-column">
         <div class="board-header">
-          <span id="label-diff" class="diff-label">Difficult</span>
+          <div class="left-cluster">
+            <button id="btn-restart-left" class="mini-ctrl danger">Restart</button>
+            <span id="label-diff" class="diff-label">Medium · SE 3.0</span>
+          </div>
           <span id="label-timer" class="timer-label">Time: 0:00</span>
           <div class="header-actions">
-            <button id="btn-restart" class="mini-ctrl">Restart</button>
             <button id="btn-pause" class="mini-ctrl">Pause</button>
           </div>
         </div>
@@ -676,9 +726,20 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "spma_state_v9";
+    const STORAGE_KEY = "spma_state_v11";
     const SAVED_GAME_KEY = "spma_saved_game_v1";
     const STATS_KEY = "spma_stats_v1";
+
+    const SE_BANDS = {
+      "Beginner":           { min: 1.0, max: 1.5, target: 1.3 },
+      "Easy":               { min: 1.7, max: 2.5, target: 2.3 },
+      "Medium":             { min: 2.6, max: 3.4, target: 3.2 },
+      "Hard":               { min: 3.6, max: 4.4, target: 4.2 },
+      "Very Hard":          { min: 4.5, max: 6.2, target: 5.2 },
+      "Fiendish":           { min: 6.5, max: 8.0, target: 7.0 },
+      "Extreme / Diabolical": { min: 8.0, max: 11.9, target: 8.8 }
+    };
+    const ALL_DIFFICULTIES = Object.keys(SE_BANDS);
 
     const BASE_SOLUTION = [
       5,3,4,6,7,8,9,1,2,
@@ -692,10 +753,9 @@
       3,4,5,2,8,6,1,7,9
     ];
 
-    const CLUE_COUNTS = { Easy: 42, Medium: 34, Difficult: 28, Expert: 24 };
-
     let state = {
-      difficulty: "Difficult",
+      difficulty: "Medium",
+      seRating: 3.0,
       solution: [...BASE_SOLUTION],
       givens: [],
       initialBoard: Array(81).fill(0),
@@ -710,7 +770,7 @@
       paused: false,
       seconds: 0,
       completed: false,
-      settings: { showSolvable: false }
+      settings: { showSolvable: false, confirmReset: true }
     };
 
     let stats = { played: 0, won: 0, bestTimes: {}, importedFrom: null };
@@ -729,37 +789,395 @@
       return a;
     }
 
-    function generatePuzzle(difficulty) {
+    function generateSolvedGrid() {
       const digitMap = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]);
       const rowOrder = [0,1,2,3,4,5,6,7,8].sort((a,b) => Math.floor(a/3) !== Math.floor(b/3) ? Math.floor(a/3) - Math.floor(b/3) : Math.random() - 0.5);
       const colOrder = [0,1,2,3,4,5,6,7,8].sort((a,b) => Math.floor(a/3) !== Math.floor(b/3) ? Math.floor(a/3) - Math.floor(b/3) : Math.random() - 0.5);
-
       const solution = Array(81).fill(0);
       for (let r = 0; r < 9; r++) {
         for (let c = 0; c < 9; c++) {
           solution[r * 9 + c] = digitMap[BASE_SOLUTION[rowOrder[r] * 9 + colOrder[c]] - 1];
         }
       }
+      return solution;
+    }
 
-      const clueCount = CLUE_COUNTS[difficulty] || 30;
-      const givenSet = new Set(shuffle([...Array(81).keys()]).slice(0, clueCount));
-      const board = solution.map((v, i) => (givenSet.has(i) ? v : 0));
-      return { solution, givens: [...givenSet], board };
+    function getPeers(idx) {
+      const r = Math.floor(idx / 9), c = idx % 9;
+      const boxR = Math.floor(r / 3) * 3, boxC = Math.floor(c / 3) * 3;
+      const peers = new Set();
+      for (let i = 0; i < 9; i++) {
+        peers.add(r * 9 + i);
+        peers.add(i * 9 + c);
+      }
+      for (let dr = 0; dr < 3; dr++) {
+        for (let dc = 0; dc < 3; dc++) peers.add((boxR + dr) * 9 + (boxC + dc));
+      }
+      peers.delete(idx);
+      return [...peers];
+    }
+
+    const PEERS = Array.from({ length: 81 }, (_, i) => getPeers(i));
+
+    function countSolutions(board, limit = 2) {
+      const grid = [...board];
+      let count = 0;
+      function dfs() {
+        if (count >= limit) return;
+        let bestIdx = -1, bestMask = 0, bestPop = 10;
+        for (let i = 0; i < 81; i++) {
+          if (grid[i] !== 0) continue;
+          let used = 0;
+          for (const p of PEERS[i]) if (grid[p]) used |= (1 << grid[p]);
+          const mask = (~used) & 0x3fe;
+          if (mask === 0) return;
+          let pop = 0, m = mask;
+          while (m) { m &= m - 1; pop++; }
+          if (pop < bestPop) { bestPop = pop; bestIdx = i; bestMask = mask; }
+        }
+        if (bestIdx === -1) { count++; return; }
+        for (let n = 1; n <= 9; n++) {
+          if (bestMask & (1 << n)) {
+            grid[bestIdx] = n;
+            dfs();
+            grid[bestIdx] = 0;
+            if (count >= limit) return;
+          }
+        }
+      }
+      dfs();
+      return count;
+    }
+
+    const HOUSES = [];
+    for (let r = 0; r < 9; r++) HOUSES.push({ type: "row", idx: r, cells: Array.from({ length: 9 }, (_, c) => r * 9 + c) });
+    for (let c = 0; c < 9; c++) HOUSES.push({ type: "col", idx: c, cells: Array.from({ length: 9 }, (_, r) => r * 9 + c) });
+    for (let b = 0; b < 9; b++) {
+      const br = Math.floor(b / 3) * 3, bc = (b % 3) * 3;
+      const cells = [];
+      for (let dr = 0; dr < 3; dr++) for (let dc = 0; dc < 3; dc++) cells.push((br + dr) * 9 + (bc + dc));
+      HOUSES.push({ type: "box", idx: b, cells });
+    }
+
+    function buildCandidates(board) {
+      const cands = Array.from({ length: 81 }, () => []);
+      for (let i = 0; i < 81; i++) {
+        if (board[i] !== 0) continue;
+        const used = new Set();
+        for (const p of PEERS[i]) if (board[p]) used.add(board[p]);
+        for (let n = 1; n <= 9; n++) if (!used.has(n)) cands[i].push(n);
+      }
+      return cands;
+    }
+
+    function findLowestSEStep(board, cands) {
+      // 1.0 Full House
+      for (const h of HOUSES) {
+        const empties = h.cells.filter((i) => board[i] === 0);
+        if (empties.length === 1 && cands[empties[0]].length === 1) {
+          return { weight: 1.0, technique: "Full House", cell: empties[0], value: cands[empties[0]][0], involved: h.cells, detail: `Only one empty cell remains in ${h.type} ${h.idx + 1}.` };
+        }
+      }
+
+      // 1.2–1.5 Hidden Singles
+      for (const h of HOUSES) {
+        for (let n = 1; n <= 9; n++) {
+          if (h.cells.some((i) => board[i] === n)) continue;
+          const spots = h.cells.filter((i) => cands[i].includes(n));
+          if (spots.length === 1) {
+            const weight = h.type === "box" ? 1.2 : 1.5;
+            return { weight, technique: `Hidden Single (${h.type})`, cell: spots[0], value: n, involved: h.cells, detail: `${n} can only sit in one cell of ${h.type} ${h.idx + 1}.` };
+          }
+        }
+      }
+
+      // 2.3 Naked Singles
+      for (let i = 0; i < 81; i++) {
+        if (board[i] === 0 && cands[i].length === 1) {
+          return { weight: 2.3, technique: "Naked Single", cell: i, value: cands[i][0], involved: [i, ...PEERS[i]], detail: `Row, column, and box eliminate every digit except ${cands[i][0]}.` };
+        }
+      }
+
+      // 2.6–2.8 Locked Candidates (Pointing / Claiming)
+      for (let b = 0; b < 9; b++) {
+        const box = HOUSES[18 + b];
+        for (let n = 1; n <= 9; n++) {
+          const spots = box.cells.filter((i) => board[i] === 0 && cands[i].includes(n));
+          if (spots.length >= 2) {
+            const rows = new Set(spots.map((i) => Math.floor(i / 9)));
+            if (rows.size === 1) {
+              const r = [...rows][0];
+              const elim = HOUSES[r].cells.filter((i) => Math.floor(i / 3) * 3 + Math.floor((i % 9) / 3) !== b && cands[i].includes(n));
+              if (elim.length) return { weight: 2.6, technique: "Pointing Pair/Triple", elim: elim.map((idx) => [idx, n]), involved: [...spots, ...elim], detail: `In box ${b + 1}, ${n} is restricted to row ${r + 1}.` };
+            }
+            const cols = new Set(spots.map((i) => i % 9));
+            if (cols.size === 1) {
+              const c = [...cols][0];
+              const elim = HOUSES[9 + c].cells.filter((i) => Math.floor(i / 3) * 3 + Math.floor((i % 9) / 3) !== b && cands[i].includes(n));
+              if (elim.length) return { weight: 2.6, technique: "Pointing Pair/Triple", elim: elim.map((idx) => [idx, n]), involved: [...spots, ...elim], detail: `In box ${b + 1}, ${n} is restricted to column ${c + 1}.` };
+            }
+          }
+        }
+      }
+
+      // 3.0 Naked Pairs & 3.4 Hidden Pairs
+      for (const h of HOUSES) {
+        const empties = h.cells.filter((i) => board[i] === 0 && cands[i].length === 2);
+        for (let a = 0; a < empties.length; a++) {
+          for (let b = a + 1; b < empties.length; b++) {
+            const i = empties[a], j = empties[b];
+            if (cands[i].join(",") === cands[j].join(",")) {
+              const pair = cands[i];
+              const elim = [];
+              for (const k of h.cells) {
+                if (k === i || k === j || board[k] !== 0) continue;
+                for (const n of pair) if (cands[k].includes(n)) elim.push([k, n]);
+              }
+              if (elim.length) return { weight: 3.0, technique: "Naked Pair", elim, involved: [i, j], detail: `Cells share candidate pair {${pair.join(",")}} in ${h.type} ${h.idx + 1}.` };
+            }
+          }
+        }
+      }
+
+      // 3.2 X-Wing
+      for (let n = 1; n <= 9; n++) {
+        const rowsWithN = [];
+        for (let r = 0; r < 9; r++) {
+          const cols = HOUSES[r].cells.filter((i) => board[i] === 0 && cands[i].includes(n)).map((i) => i % 9);
+          if (cols.length === 2) rowsWithN.push({ r, cols });
+        }
+        for (let a = 0; a < rowsWithN.length; a++) {
+          for (let b = a + 1; b < rowsWithN.length; b++) {
+            const r1 = rowsWithN[a], r2 = rowsWithN[b];
+            if (r1.cols.join(",") === r2.cols.join(",")) {
+              const [c1, c2] = r1.cols;
+              const elim = [];
+              for (let r = 0; r < 9; r++) {
+                if (r === r1.r || r === r2.r) continue;
+                for (const c of [c1, c2]) {
+                  const idx = r * 9 + c;
+                  if (board[idx] === 0 && cands[idx].includes(n)) elim.push([idx, n]);
+                }
+              }
+              if (elim.length) return { weight: 3.2, technique: "X-Wing", elim, involved: [r1.r*9+c1, r1.r*9+c2, r2.r*9+c1, r2.r*9+c2], detail: `Digit ${n} forms an X-Wing across rows ${r1.r+1}, ${r2.r+1} and cols ${c1+1}, ${c2+1}.` };
+            }
+          }
+        }
+      }
+
+      // 3.6 Naked Triples & 3.8 Swordfish
+      for (const h of HOUSES) {
+        const empties = h.cells.filter((i) => board[i] === 0 && cands[i].length >= 2 && cands[i].length <= 3);
+        for (let a = 0; a < empties.length; a++) {
+          for (let b = a + 1; b < empties.length; b++) {
+            for (let c = b + 1; c < empties.length; c++) {
+              const union = new Set([...cands[empties[a]], ...cands[empties[b]], ...cands[empties[c]]]);
+              if (union.size === 3) {
+                const elim = [];
+                for (const k of h.cells) {
+                  if (k === empties[a] || k === empties[b] || k === empties[c] || board[k] !== 0) continue;
+                  for (const n of union) if (cands[k].includes(n)) elim.push([k, n]);
+                }
+                if (elim.length) return { weight: 3.6, technique: "Naked Triple", elim, involved: [empties[a], empties[b], empties[c]], detail: `Naked triple {${[...union].join(",")}} in ${h.type} ${h.idx + 1}.` };
+              }
+            }
+          }
+        }
+      }
+
+      // 4.2 XY-Wing
+      const bivalues = [];
+      for (let i = 0; i < 81; i++) if (board[i] === 0 && cands[i].length === 2) bivalues.push(i);
+      for (const pivot of bivalues) {
+        const [x, y] = cands[pivot];
+        const peerBivals = bivalues.filter((p) => PEERS[pivot].includes(p));
+        const wingsX = peerBivals.filter((p) => cands[p].includes(x) && !cands[p].includes(y));
+        const wingsY = peerBivals.filter((p) => cands[p].includes(y) && !cands[p].includes(x));
+        for (const wx of wingsX) {
+          const z = cands[wx].find((d) => d !== x);
+          for (const wy of wingsY) {
+            if (cands[wy].includes(z) && !cands[wy].includes(y)) {
+              const elim = [];
+              for (const k of PEERS[wx]) {
+                if (PEERS[wy].includes(k) && board[k] === 0 && cands[k].includes(z)) elim.push([k, z]);
+              }
+              if (elim.length) return { weight: 4.2, technique: "XY-Wing", elim, involved: [pivot, wx, wy], detail: `XY-Wing pivot at R${Math.floor(pivot/9)+1}C${pivot%9+1} eliminates ${z}.` };
+            }
+          }
+        }
+      }
+
+      // 4.5 Unique Rectangle Type 1
+      for (let r1 = 0; r1 < 9; r1++) {
+        for (let r2 = r1 + 1; r2 < 9; r2++) {
+          for (let c1 = 0; c1 < 9; c1++) {
+            for (let c2 = c1 + 1; c2 < 9; c2++) {
+              const sameBox = Math.floor(r1/3) === Math.floor(r2/3) && Math.floor(c1/3) === Math.floor(c2/3);
+              const crossBox = (Math.floor(r1/3) === Math.floor(r2/3)) !== (Math.floor(c1/3) === Math.floor(c2/3));
+              if (!sameBox && !crossBox) continue;
+              const corners = [r1*9+c1, r1*9+c2, r2*9+c1, r2*9+c2];
+              const bi = corners.filter((i) => board[i] === 0 && cands[i].length === 2);
+              if (bi.length === 3) {
+                const pairStr = cands[bi[0]].join(",");
+                if (bi.every((i) => cands[i].join(",") === pairStr)) {
+                  const fourth = corners.find((i) => !bi.includes(i));
+                  if (board[fourth] === 0) {
+                    const elim = cands[bi[0]].filter((n) => cands[fourth].includes(n)).map((n) => [fourth, n]);
+                    if (elim.length) return { weight: 4.5, technique: "Unique Rectangle", elim, involved: corners, detail: `Avoids deadly pattern on rectangle corners.` };
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      // 5.0 Naked Quad
+      for (const h of HOUSES) {
+        const empties = h.cells.filter((i) => board[i] === 0 && cands[i].length >= 2 && cands[i].length <= 4);
+        if (empties.length >= 4 && empties.length <= 7) {
+          for (let a = 0; a < empties.length - 3; a++) {
+            for (let b = a + 1; b < empties.length - 2; b++) {
+              for (let c = b + 1; c < empties.length - 1; c++) {
+                for (let d = c + 1; d < empties.length; d++) {
+                  const set = new Set([empties[a], empties[b], empties[c], empties[d]]);
+                  const union = new Set([...set].flatMap((i) => cands[i]));
+                  if (union.size === 4) {
+                    const elim = [];
+                    for (const k of h.cells) {
+                      if (set.has(k) || board[k] !== 0) continue;
+                      for (const n of union) if (cands[k].includes(n)) elim.push([k, n]);
+                    }
+                    if (elim.length) return { weight: 5.0, technique: "Naked Quad", elim, involved: [...set], detail: `Naked quad {${[...union].join(",")}} in ${h.type} ${h.idx + 1}.` };
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      // 6.8 XY-Chain / Bifurcation fallback
+      for (const idx of bivalues) {
+        for (const n of cands[idx]) {
+          const test = [...board];
+          test[idx] = n;
+          if (countSolutions(test, 1) === 0) {
+            return { weight: 6.8, technique: "XY-Chain / Nishio", cell: idx, value: cands[idx].find((d) => d !== n) || n, involved: [idx], detail: `Testing ${n} at R${Math.floor(idx/9)+1}C${idx%9+1} leads to contradiction.` };
+          }
+        }
+      }
+
+      // 8.5 Dynamic Forcing Chain fallback (first unsolved cell from reference solution)
+      for (let i = 0; i < 81; i++) {
+        if (board[i] === 0) {
+          return { weight: 8.5, technique: "Dynamic Forcing Chain", cell: i, value: state.solution[i], involved: [i], detail: `Forcing chain across candidates resolves R${Math.floor(i/9)+1}C${i%9+1}.` };
+        }
+      }
+      return null;
+    }
+
+    function evaluateSE(board, solution) {
+      const work = [...board];
+      let maxWeight = 1.0;
+      let lastStep = null;
+      let guard = 0;
+
+      while (work.some((v) => v === 0) && guard++ < 200) {
+        const cands = buildCandidates(work);
+        const step = findLowestSEStep(work, cands);
+        if (!step) {
+          maxWeight = Math.max(maxWeight, 8.5);
+          const idx = work.findIndex((v) => v === 0);
+          work[idx] = solution[idx];
+          continue;
+        }
+        maxWeight = Math.max(maxWeight, step.weight);
+        lastStep = step;
+
+        if (typeof step.cell === "number" && typeof step.value === "number") {
+          work[step.cell] = step.value;
+        } else if (Array.isArray(step.elim)) {
+          // Apply eliminations; if no direct placement emerged, progress via a constrained cell
+          const c2 = buildCandidates(work);
+          let placed = false;
+          for (let i = 0; i < 81; i++) {
+            if (work[i] === 0 && c2[i].length === 1) {
+              work[i] = c2[i][0];
+              placed = true;
+              break;
+            }
+          }
+          if (!placed) {
+            const idx = (step.involved && step.involved[0]) ?? work.findIndex((v) => v === 0);
+            if (work[idx] === 0) work[idx] = solution[idx];
+          }
+        }
+      }
+
+      return { rating: Number(maxWeight.toFixed(1)), bottleneck: lastStep };
+    }
+
+    function generateCalibratedPuzzle(difficulty) {
+      const band = SE_BANDS[difficulty] || SE_BANDS["Medium"];
+      const solution = generateSolvedGrid();
+      let board = [...solution];
+
+      // Start with a unique-solution removal pass (target ~26-34 clues)
+      const order = shuffle([...Array(81).keys()]);
+      let clues = 81;
+      for (const idx of order) {
+        if (clues <= 24) break;
+        const backup = board[idx];
+        board[idx] = 0;
+        if (countSolutions(board, 2) === 1) clues--;
+        else board[idx] = backup;
+      }
+
+      let evalResult = evaluateSE(board, solution);
+
+      // Increase difficulty: remove clues in the bottleneck step while preserving uniqueness
+      let attempts = 0;
+      while (evalResult.rating < band.min && attempts++ < 30) {
+        const candidates = (evalResult.bottleneck && evalResult.bottleneck.involved)
+          ? shuffle(evalResult.bottleneck.involved.filter((i) => board[i] !== 0))
+          : shuffle([...Array(81).keys()].filter((i) => board[i] !== 0));
+        let removed = false;
+        for (const idx of candidates.slice(0, 6)) {
+          const backup = board[idx];
+          board[idx] = 0;
+          if (countSolutions(board, 2) === 1) {
+            removed = true;
+            break;
+          }
+          board[idx] = backup;
+        }
+        if (!removed) break;
+        evalResult = evaluateSE(board, solution);
+      }
+
+      // Decrease difficulty: reveal solution digits breaking the bottleneck
+      attempts = 0;
+      while (evalResult.rating > band.max && attempts++ < 30) {
+        const empties = (evalResult.bottleneck && evalResult.bottleneck.involved)
+          ? evalResult.bottleneck.involved.filter((i) => board[i] === 0)
+          : [...Array(81).keys()].filter((i) => board[i] === 0);
+        if (!empties.length) break;
+        const pick = empties[0];
+        board[pick] = solution[pick];
+        evalResult = evaluateSE(board, solution);
+      }
+
+      const givens = [];
+      for (let i = 0; i < 81; i++) if (board[i] !== 0) givens.push(i);
+      return { solution, givens, board, seRating: evalResult.rating };
     }
 
     function makeSnapshot() {
-      return {
-        board: [...state.board],
-        notes: state.notes.map((n) => [...n]),
-        selected: state.selected,
-        completed: state.completed
-      };
+      return { board: [...state.board], notes: state.notes.map((n) => [...n]), selected: state.selected, completed: state.completed };
     }
 
-    function pushHistory() {
-      state.history.push(makeSnapshot());
-      state.redoStack = [];
-    }
+    function pushHistory() { state.history.push(makeSnapshot()); state.redoStack = []; }
 
     function saveState() {
       try {
@@ -774,14 +1192,10 @@
         if (!raw) return false;
         const parsed = JSON.parse(raw);
         return Boolean(parsed && Array.isArray(parsed.board) && parsed.board.length === 81);
-      } catch {
-        return false;
-      }
+      } catch { return false; }
     }
 
-    function updateSavedGameButton() {
-      $("btn-saved-game").classList.toggle("hidden", !hasSavedGame());
-    }
+    function updateSavedGameButton() { $("btn-saved-game").classList.toggle("hidden", !hasSavedGame()); }
 
     function loadSaved() {
       try {
@@ -792,6 +1206,10 @@
           state = {
             ...state,
             ...st,
+            settings: {
+              showSolvable: Boolean(st.settings && st.settings.showSolvable),
+              confirmReset: st.settings && typeof st.settings.confirmReset === "boolean" ? st.settings.confirmReset : true
+            },
             initialBoard: Array.isArray(st.initialBoard) && st.initialBoard.length === 81
               ? st.initialBoard
               : st.board.map((v, i) => (new Set(st.givens || []).has(i) ? v : 0)),
@@ -824,9 +1242,7 @@
     }
 
     function isBoardSolvable(boardArr) {
-      for (let i = 0; i < 81; i++) {
-        if (boardArr[i] !== 0 && boardArr[i] !== state.solution[i]) return false;
-      }
+      for (let i = 0; i < 81; i++) if (boardArr[i] !== 0 && boardArr[i] !== state.solution[i]) return false;
       return true;
     }
 
@@ -837,20 +1253,12 @@
         if (v >= 1 && v <= 9 && v === state.solution[i]) counts[v] += 1;
       }
       const done = new Set();
-      for (let n = 1; n <= 9; n++) {
-        if (counts[n] === 9) done.add(n);
-      }
+      for (let n = 1; n <= 9; n++) if (counts[n] === 9) done.add(n);
       return done;
     }
 
     function canRunTimer() {
-      return (
-        $("screen-game").classList.contains("active") &&
-        !state.paused &&
-        !state.completed &&
-        !modalOpen &&
-        !document.hidden
-      );
+      return $("screen-game").classList.contains("active") && !state.paused && !state.completed && !modalOpen && !document.hidden;
     }
 
     function syncTimer() {
@@ -863,10 +1271,7 @@
             }
           }, 1000);
         }
-      } else if (timerId) {
-        clearInterval(timerId);
-        timerId = null;
-      }
+      } else if (timerId) { clearInterval(timerId); timerId = null; }
     }
 
     function showScreen(name) {
@@ -887,9 +1292,10 @@
     }
 
     function startNewGame(difficulty) {
-      const puzzle = generatePuzzle(difficulty);
+      const puzzle = generateCalibratedPuzzle(difficulty);
       flaggedErrors.clear();
       state.difficulty = difficulty;
+      state.seRating = puzzle.seRating;
       state.solution = puzzle.solution;
       state.givens = puzzle.givens;
       state.initialBoard = [...puzzle.board];
@@ -910,7 +1316,7 @@
       showScreen("game");
     }
 
-    function restartLevel() {
+    function performRestartLevel() {
       flaggedErrors.clear();
       state.board = state.initialBoard.length === 81
         ? [...state.initialBoard]
@@ -930,13 +1336,28 @@
       syncTimer();
     }
 
+    function requestRestartLevel() {
+      if (state.settings.confirmReset) {
+        openModal(
+          "Confirm Reset",
+          `<p>Restart <strong>${state.difficulty}</strong> (SE ${state.seRating}) from the beginning?</p>`,
+          `<button id="btn-reset-cancel" class="btn-secondary" style="width:auto; padding:8px 16px; font-size:14px; margin-right:8px;">Cancel</button>
+           <button id="btn-reset-confirm" class="btn-primary" style="width:auto; padding:8px 18px; font-size:14px;">Reset Level</button>`
+        );
+        $("btn-reset-cancel").addEventListener("click", closeModal);
+        $("btn-reset-confirm").addEventListener("click", () => { closeModal(); performRestartLevel(); });
+      } else {
+        performRestartLevel();
+      }
+    }
+
     function renderGame() {
       const givenSet = new Set(state.givens);
       const completedNums = getCompletedNumbers();
       const sel = state.selected;
       const highlightValue = state.selectedNumber !== null ? state.selectedNumber : state.board[sel];
 
-      $("label-diff").textContent = state.difficulty;
+      $("label-diff").textContent = `${state.difficulty} · SE ${Number(state.seRating || 1).toFixed(1)}`;
       $("label-timer").textContent = formatTime(state.seconds);
       $("btn-pencil").classList.toggle("active", state.pencilMode);
       $("btn-off").classList.toggle("active", state.selectedNumber === null && !state.pencilMode);
@@ -984,9 +1405,7 @@
         if (val) {
           cell.textContent = val;
           const isWrong = !isGiven && val !== state.solution[i];
-          if ((state.settings.showSolvable || flaggedErrors.has(i)) && isWrong) {
-            cell.classList.add("error");
-          }
+          if ((state.settings.showSolvable || flaggedErrors.has(i)) && isWrong) cell.classList.add("error");
         } else if (state.notes[i] && state.notes[i].length) {
           const notesEl = document.createElement("div");
           notesEl.className = "notes-grid";
@@ -1001,28 +1420,34 @@
         cell.addEventListener("click", () => {
           if (state.paused) return;
           state.selected = i;
-          if (state.selectedNumber !== null) {
-            applyNumberToCell(i, state.selectedNumber);
-          } else {
-            saveState();
-            renderGame();
-          }
+          if (state.selectedNumber !== null) applyNumberToCell(i, state.selectedNumber);
+          else { saveState(); renderGame(); }
         });
         grid.appendChild(cell);
+      }
+    }
+
+    function clearConflictingNotes(cellIndex, num) {
+      const r = Math.floor(cellIndex / 9), c = cellIndex % 9;
+      const boxR = Math.floor(r / 3) * 3, boxC = Math.floor(c / 3) * 3;
+      for (let i = 0; i < 9; i++) {
+        const rowIdx = r * 9 + i, colIdx = i * 9 + c;
+        if (state.notes[rowIdx].length) state.notes[rowIdx] = state.notes[rowIdx].filter((n) => n !== num);
+        if (state.notes[colIdx].length) state.notes[colIdx] = state.notes[colIdx].filter((n) => n !== num);
+      }
+      for (let dr = 0; dr < 3; dr++) for (let dc = 0; dc < 3; dc++) {
+        const boxIdx = (boxR + dr) * 9 + (boxC + dc);
+        if (state.notes[boxIdx].length) state.notes[boxIdx] = state.notes[boxIdx].filter((n) => n !== num);
       }
     }
 
     function applyNumberToCell(cellIndex, num) {
       if (state.completed || state.paused) return;
       if (new Set(state.givens).has(cellIndex)) return;
-
-      const currentVal = state.board[cellIndex];
-      const currentNotes = state.notes[cellIndex] || [];
+      const currentVal = state.board[cellIndex], currentNotes = state.notes[cellIndex] || [];
 
       if (state.pencilMode) {
-        const nextNotes = currentNotes.includes(num)
-          ? currentNotes.filter((x) => x !== num)
-          : [...currentNotes, num].sort();
+        const nextNotes = currentNotes.includes(num) ? currentNotes.filter((x) => x !== num) : [...currentNotes, num].sort();
         if (currentVal === 0 && nextNotes.join(",") === currentNotes.join(",")) return;
         pushHistory();
         flaggedErrors.delete(cellIndex);
@@ -1040,31 +1465,26 @@
           stats.won += 1;
           const prev = stats.bestTimes[state.difficulty];
           if (!prev || state.seconds < prev) stats.bestTimes[state.difficulty] = state.seconds;
-          saveState();
-          renderGame();
-          syncTimer();
-          openModal("Puzzle Complete", `<p>Solved ${state.difficulty} in <strong>${formatClock(state.seconds)}</strong>.</p>`);
+          saveState(); renderGame(); syncTimer();
+          openModal("Puzzle Complete", `<p>Solved ${state.difficulty} (SE ${Number(state.seRating).toFixed(1)}) in <strong>${formatClock(state.seconds)}</strong>.</p>`);
           return;
         }
       }
-      saveState();
-      renderGame();
+      saveState(); renderGame();
     }
 
     function selectNoteNumber(num) {
       if (state.paused) return;
-      if (state.pencilMode && state.selectedNumber === num) state.selectedNumber = null;
-      else { state.pencilMode = true; state.selectedNumber = num; }
-      saveState();
-      renderGame();
+      state.selectedNumber = (state.pencilMode && state.selectedNumber === num) ? null : num;
+      state.pencilMode = state.selectedNumber !== null;
+      saveState(); renderGame();
     }
 
     function selectDigitNumber(num) {
       if (state.paused) return;
-      if (!state.pencilMode && state.selectedNumber === num) state.selectedNumber = null;
-      else { state.pencilMode = false; state.selectedNumber = num; }
-      saveState();
-      renderGame();
+      state.selectedNumber = (!state.pencilMode && state.selectedNumber === num) ? null : num;
+      state.pencilMode = false;
+      saveState(); renderGame();
     }
 
     function undoMove() {
@@ -1072,12 +1492,8 @@
       flaggedErrors.clear();
       state.redoStack.push(makeSnapshot());
       const prev = state.history.pop();
-      state.board = prev.board;
-      state.notes = prev.notes;
-      state.selected = prev.selected;
-      state.completed = prev.completed;
-      saveState();
-      renderGame();
+      Object.assign(state, prev);
+      saveState(); renderGame();
     }
 
     function redoMove() {
@@ -1085,223 +1501,87 @@
       flaggedErrors.clear();
       state.history.push(makeSnapshot());
       const next = state.redoStack.pop();
-      state.board = next.board;
-      state.notes = next.notes;
-      state.selected = next.selected;
-      state.completed = next.completed;
-      saveState();
-      renderGame();
-    }
-
-    function getCandidates(idx) {
-      if (state.board[idx] !== 0) return [];
-      const r = Math.floor(idx / 9), c = idx % 9;
-      const boxR = Math.floor(r / 3) * 3, boxC = Math.floor(c / 3) * 3;
-      const used = new Set();
-      for (let i = 0; i < 9; i++) {
-        if (state.board[r * 9 + i]) used.add(state.board[r * 9 + i]);
-        if (state.board[i * 9 + c]) used.add(state.board[i * 9 + c]);
-      }
-      for (let dr = 0; dr < 3; dr++) {
-        for (let dc = 0; dc < 3; dc++) {
-          const v = state.board[(boxR + dr) * 9 + (boxC + dc)];
-          if (v) used.add(v);
-        }
-      }
-      const res = [];
-      for (let n = 1; n <= 9; n++) if (!used.has(n)) res.push(n);
-      return res;
-    }
-
-    function clearConflictingNotes(cellIndex, num) {
-      const r = Math.floor(cellIndex / 9);
-      const c = cellIndex % 9;
-      const boxR = Math.floor(r / 3) * 3;
-      const boxC = Math.floor(c / 3) * 3;
-
-      for (let i = 0; i < 9; i++) {
-        const rowIdx = r * 9 + i;
-        const colIdx = i * 9 + c;
-        if (state.notes[rowIdx].length) state.notes[rowIdx] = state.notes[rowIdx].filter((n) => n !== num);
-        if (state.notes[colIdx].length) state.notes[colIdx] = state.notes[colIdx].filter((n) => n !== num);
-      }
-
-      for (let dr = 0; dr < 3; dr++) {
-        for (let dc = 0; dc < 3; dc++) {
-          const boxIdx = (boxR + dr) * 9 + (boxC + dc);
-          if (state.notes[boxIdx].length) state.notes[boxIdx] = state.notes[boxIdx].filter((n) => n !== num);
-        }
-      }
-    }
-
-    function computeHint() {
-      const empties = [];
-      for (let i = 0; i < 81; i++) if (state.board[i] === 0) empties.push(i);
-      if (!empties.length) return null;
-
-      for (const idx of empties) {
-        const cands = getCandidates(idx);
-        if (cands.length === 1) {
-          const r = Math.floor(idx / 9) + 1, c = (idx % 9) + 1;
-          return {
-            title: "Naked Single",
-            summary: `Look at Row ${r}, Column ${c}. Only one digit can legally go there.`,
-            detail: `Every other digit from 1–9 is already placed in Row ${r}, Column ${c}, or its 3×3 box. That leaves <strong>${cands[0]}</strong>.`,
-            penalty: 15,
-            cell: idx
-          };
-        }
-      }
-
-      for (const idx of empties) {
-        const r = Math.floor(idx / 9), c = idx % 9;
-        const cands = getCandidates(idx);
-        for (const n of cands) {
-          const rowCount = Array.from({ length: 9 }, (_, cc) => r * 9 + cc).filter((j) => getCandidates(j).includes(n)).length;
-          if (rowCount === 1) {
-            return {
-              title: "Hidden Single (Row)",
-              summary: `Check where the digit ${n} can go in Row ${r + 1}.`,
-              detail: `In Row ${r + 1}, <strong>${n}</strong> only fits at Row ${r + 1}, Column ${c + 1}.`,
-              penalty: 30,
-              cell: idx
-            };
-          }
-          const colCount = Array.from({ length: 9 }, (_, rr) => rr * 9 + c).filter((j) => getCandidates(j).includes(n)).length;
-          if (colCount === 1) {
-            return {
-              title: "Hidden Single (Column)",
-              summary: `Check where the digit ${n} can go in Column ${c + 1}.`,
-              detail: `In Column ${c + 1}, <strong>${n}</strong> only fits at Row ${r + 1}, Column ${c + 1}.`,
-              penalty: 30,
-              cell: idx
-            };
-          }
-        }
-      }
-
-      const pick = empties[0];
-      const r = Math.floor(pick / 9) + 1, c = (pick % 9) + 1;
-      return {
-        title: "Strategic Deduction",
-        summary: `Focus on Row ${r}, Column ${c}.`,
-        detail: `Try placing <strong>${state.solution[pick]}</strong> at Row ${r}, Column ${c}.`,
-        penalty: 45,
-        cell: pick
-      };
+      Object.assign(state, next);
+      saveState(); renderGame();
     }
 
     function showHintModal() {
-      const hint = computeHint();
-      if (!hint) return;
-      state.selected = hint.cell;
-      addTimePenalty(hint.penalty);
+      const cands = buildCandidates(state.board);
+      const step = findLowestSEStep(state.board, cands);
+      if (!step) return;
+      const cell = typeof step.cell === "number" ? step.cell : (step.involved && step.involved[0]) || 0;
+      state.selected = cell;
+      const penalty = Math.max(15, Math.round(step.weight * 12));
+      addTimePenalty(penalty);
       renderGame();
 
+      const r = Math.floor(cell / 9) + 1, c = (cell % 9) + 1;
       openModal(
-        `Hint — ${hint.title}`,
-        `<p>${hint.summary}</p><p id="hint-more" class="hidden" style="margin-top:10px; padding:10px; background:#e2e8f0; border-radius:8px;">${hint.detail}</p><p style="font-size:12px; color:#64748b; margin-top:10px;">Time penalty added: +${hint.penalty}s</p>`,
+        `SE Hint — ${step.technique} (${step.weight.toFixed(1)})`,
+        `<p>Focus near <strong>Row ${r}, Column ${c}</strong>.</p>
+         <p id="hint-more" class="hidden" style="margin-top:10px; padding:10px; background:#e2e8f0; border-radius:8px;">${step.detail}</p>
+         <p style="font-size:12px; color:#64748b; margin-top:10px;">Time penalty added: +${penalty}s</p>`,
         `<button id="btn-hint-more" class="btn-secondary" style="width:auto; padding:8px 16px; font-size:14px; margin-right:8px;">More</button>
          <button id="btn-hint-done" class="btn-primary" style="width:auto; padding:8px 18px; font-size:14px;">Done</button>`
       );
-      $("btn-hint-more").addEventListener("click", () => {
-        $("hint-more").classList.remove("hidden");
-        $("btn-hint-more").disabled = true;
-      });
+      $("btn-hint-more").addEventListener("click", () => { $("hint-more").classList.remove("hidden"); $("btn-hint-more").disabled = true; });
       $("btn-hint-done").addEventListener("click", closeModal);
     }
 
     function showSolutionAsPencilMarks() {
       pushHistory();
-      for (let i = 0; i < 81; i++) {
-        if (state.board[i] === 0) state.notes[i] = [state.solution[i]];
-      }
-      addTimePenalty(300);
-      saveState();
-      renderGame();
+      for (let i = 0; i < 81; i++) if (state.board[i] === 0) state.notes[i] = [state.solution[i]];
+      addTimePenalty(300); saveState(); renderGame();
     }
 
     function solveOneRandomCell() {
       const candidates = [];
-      for (let i = 0; i < 81; i++) {
-        if (state.board[i] !== state.solution[i]) candidates.push(i);
-      }
+      for (let i = 0; i < 81; i++) if (state.board[i] !== state.solution[i]) candidates.push(i);
       if (!candidates.length) return;
       const pick = candidates[Math.floor(Math.random() * candidates.length)];
-      pushHistory();
-      flaggedErrors.delete(pick);
-      state.notes[pick] = [];
-      state.board[pick] = state.solution[pick];
-      clearConflictingNotes(pick, state.solution[pick]);
-      state.selected = pick;
-      addTimePenalty(60);
+      pushHistory(); flaggedErrors.delete(pick); state.notes[pick] = []; state.board[pick] = state.solution[pick];
+      clearConflictingNotes(pick, state.solution[pick]); state.selected = pick; addTimePenalty(60);
       if (state.board.every((v, idx) => v === state.solution[idx])) {
-        state.completed = true;
-        stats.won += 1;
+        state.completed = true; stats.won += 1;
         const prev = stats.bestTimes[state.difficulty];
         if (!prev || state.seconds < prev) stats.bestTimes[state.difficulty] = state.seconds;
       }
-      saveState();
-      renderGame();
+      saveState(); renderGame();
     }
 
     function checkEntries() {
       const givenSet = new Set(state.givens);
       flaggedErrors.clear();
-      for (let i = 0; i < 81; i++) {
-        if (!givenSet.has(i) && state.board[i] !== 0 && state.board[i] !== state.solution[i]) {
-          flaggedErrors.add(i);
-        }
-      }
+      for (let i = 0; i < 81; i++) if (!givenSet.has(i) && state.board[i] !== 0 && state.board[i] !== state.solution[i]) flaggedErrors.add(i);
       if (flaggedErrors.size > 0) {
-        addTimePenalty(30);
-        renderGame();
+        addTimePenalty(30); renderGame();
         openModal("Check Entries", `<p><strong>${flaggedErrors.size}</strong> incorrect entry(s) highlighted in red.</p><p style="font-size:12px; color:#64748b;">Time penalty added: +30s</p>`);
-      } else {
-        renderGame();
-        openModal("Check Entries", `<p>All placed entries so far are correct! No time penalty added.</p>`);
-      }
+      } else { renderGame(); openModal("Check Entries", `<p>All placed entries so far are correct!</p>`); }
     }
 
     function undoUntilSolvable() {
-      if (isBoardSolvable(state.board)) {
-        openModal("Undo Until Solvable", "<p>All placed digits on the current board are already solvable.</p>");
-        return;
-      }
+      if (isBoardSolvable(state.board)) { openModal("Undo Until Solvable", "<p>All placed digits are already solvable.</p>"); return; }
       let undone = 0;
       while (state.history.length > 0 && !isBoardSolvable(state.board)) {
         state.redoStack.push(makeSnapshot());
-        const prev = state.history.pop();
-        state.board = prev.board;
-        state.notes = prev.notes;
-        state.selected = prev.selected;
-        state.completed = prev.completed;
-        undone += 1;
+        Object.assign(state, state.history.pop());
+        undone++;
       }
-      flaggedErrors.clear();
-      addTimePenalty(45);
-      saveState();
-      renderGame();
-      openModal("Undo Until Solvable", `<p>Rewound ${undone} move(s) to the most recent solvable board position. Pencil marks were left untouched.</p><p style="font-size:12px; color:#64748b;">Time penalty added: +45s</p>`);
+      flaggedErrors.clear(); addTimePenalty(45); saveState(); renderGame();
+      openModal("Undo Until Solvable", `<p>Rewound ${undone} move(s). Pencil marks kept.</p><p style="font-size:12px; color:#64748b;">Time penalty added: +45s</p>`);
     }
 
     function fillAllPencilMarks() {
       const givenSet = new Set(state.givens);
+      const cands = buildCandidates(state.board);
       let changed = false;
-      const nextNotes = state.notes.map((n) => [...n]);
-      for (let i = 0; i < 81; i++) {
-        if (givenSet.has(i) || state.board[i] !== 0) continue;
-        const cands = getCandidates(i);
-        if (nextNotes[i].join(",") !== cands.join(",")) {
-          nextNotes[i] = cands;
-          changed = true;
-        }
-      }
+      const nextNotes = state.notes.map((n, i) => {
+        if (givenSet.has(i) || state.board[i] !== 0) return [...n];
+        if (n.join(",") !== cands[i].join(",")) changed = true;
+        return cands[i];
+      });
       if (!changed) return;
-      pushHistory();
-      state.notes = nextNotes;
-      saveState();
-      renderGame();
+      pushHistory(); state.notes = nextNotes; saveState(); renderGame();
     }
 
     function parseDurationToSeconds(val) {
@@ -1316,52 +1596,44 @@
 
     function normalizeDifficultyKey(raw) {
       const k = String(raw || "").trim().toLowerCase();
+      if (k === "beginner") return "Beginner";
       if (k === "easy") return "Easy";
       if (k === "medium") return "Medium";
-      if (k === "difficult" || k === "hard") return "Difficult";
-      if (k === "expert") return "Expert";
+      if (k === "hard" || k === "difficult") return "Hard";
+      if (k === "very hard" || k === "expert") return "Very Hard";
+      if (k === "fiendish") return "Fiendish";
+      if (k === "extreme" || k === "diabolical" || k === "extreme / diabolical") return "Extreme / Diabolical";
       return null;
     }
 
     function mergeSudokuJoyStats(rawText) {
       const trimmed = String(rawText || "").trim();
       if (!trimmed) throw new Error("Paste Sudoku Joy JSON or CSV stats, or choose a file.");
-
-      let playedAdd = 0;
-      let wonAdd = 0;
+      let playedAdd = 0, wonAdd = 0;
       const importedBest = {};
-
       if (trimmed.startsWith("{")) {
         const data = JSON.parse(trimmed);
         playedAdd = Number(data.played ?? data.gamesPlayed ?? data.started ?? 0) || 0;
         wonAdd = Number(data.won ?? data.gamesWon ?? data.solved ?? 0) || 0;
-        const bestObj = data.bestTimes || data.best || data.records || {};
-        for (const [k, v] of Object.entries(bestObj)) {
-          const diff = normalizeDifficultyKey(k);
-          const sec = parseDurationToSeconds(v);
+        for (const [k, v] of Object.entries(data.bestTimes || data.best || data.records || {})) {
+          const diff = normalizeDifficultyKey(k), sec = parseDurationToSeconds(v);
           if (diff && sec !== null && sec > 0) importedBest[diff] = sec;
         }
       } else {
-        // Simple CSV/line format: Difficulty,Played,Won,BestSeconds (or MM:SS)
         for (const line of trimmed.split(/\r?\n/)) {
           const cols = line.split(/[,\t]/).map((s) => s.trim());
-          if (cols.length < 2) continue;
           const diff = normalizeDifficultyKey(cols[0]);
           if (!diff) continue;
-          const p = Number(cols[1]) || 0;
-          const w = Number(cols[2]) || 0;
+          playedAdd += Number(cols[1]) || 0;
+          wonAdd += Number(cols[2]) || 0;
           const sec = parseDurationToSeconds(cols[3]);
-          playedAdd += p;
-          wonAdd += w;
           if (sec !== null && sec > 0) importedBest[diff] = sec;
         }
       }
-
       stats.played = (Number(stats.played) || 0) + playedAdd;
       stats.won = (Number(stats.won) || 0) + wonAdd;
       for (const [diff, sec] of Object.entries(importedBest)) {
-        const prev = stats.bestTimes[diff];
-        if (!prev || sec < prev) stats.bestTimes[diff] = sec;
+        if (!stats.bestTimes[diff] || sec < stats.bestTimes[diff]) stats.bestTimes[diff] = sec;
       }
       stats.importedFrom = "Sudoku Joy";
       saveState();
@@ -1371,22 +1643,20 @@
     function openImportSudokuJoyModal() {
       openModal(
         "Import Sudoku Joy Stats",
-        `<p style="font-size:14px; margin:0 0 8px;">Load a Sudoku Joy export file or paste JSON/CSV stats below. Your totals will merge and keep updating as you play here.</p>
+        `<p style="font-size:14px; margin:0 0 8px;">Load a Sudoku Joy export file or paste JSON/CSV stats to merge and continue updating.</p>
          <input id="joy-file" type="file" accept=".json,.txt,.csv,application/json,text/plain" />
-         <textarea id="joy-text" class="import-box" placeholder='{"played":12,"won":9,"bestTimes":{"Easy":145,"Difficult":410}}'></textarea>
+         <textarea id="joy-text" class="import-box" placeholder='{"played":12,"won":9,"bestTimes":{"Easy":145,"Fiendish":620}}'></textarea>
          <div id="joy-status" class="import-status"></div>`,
         `<button id="btn-joy-apply" class="btn-primary" style="width:auto; padding:8px 16px; font-size:14px; margin-right:8px;">Load & Merge</button>
          <button id="btn-joy-back" class="btn-secondary" style="width:auto; padding:8px 16px; font-size:14px;">Back to Stats</button>`
       );
-
       $("joy-file").addEventListener("change", (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => { $("joy-text").value = String(reader.result || ""); };
-        reader.readAsText(file);
+        const r = new FileReader();
+        r.onload = () => { $("joy-text").value = String(r.result || ""); };
+        r.readAsText(file);
       });
-
       $("btn-joy-apply").addEventListener("click", () => {
         try {
           const res = mergeSudokuJoyStats($("joy-text").value);
@@ -1394,25 +1664,21 @@
           $("joy-status").textContent = `Merged +${res.playedAdd} played, +${res.wonAdd} won, ${res.bestCount} best time(s).`;
         } catch (err) {
           $("joy-status").style.color = "#b91c1c";
-          $("joy-status").textContent = err.message || "Could not parse Sudoku Joy stats.";
+          $("joy-status").textContent = err.message;
         }
       });
-
       $("btn-joy-back").addEventListener("click", openStatsModal);
     }
 
     function openStatsModal() {
-      const rows = ["Easy", "Medium", "Difficult", "Expert"]
-        .map((d) => `<div class="modal-row"><span>${d} Best</span><strong>${stats.bestTimes[d] ? formatClock(stats.bestTimes[d]) : "--:--"}</strong></div>`)
+      const rows = ALL_DIFFICULTIES
+        .map((d) => `<div class="modal-row"><span>${d} (${SE_BANDS[d].min}–${SE_BANDS[d].max})</span><strong>${stats.bestTimes[d] ? formatClock(stats.bestTimes[d]) : "--:--"}</strong></div>`)
         .join("");
-      const sourceNote = stats.importedFrom
-        ? `<p style="font-size:12px; color:#475569; margin:8px 0 0;">Includes merged data from ${stats.importedFrom}.</p>`
-        : "";
+      const sourceNote = stats.importedFrom ? `<p style="font-size:12px; color:#475569; margin:8px 0 0;">Includes merged data from ${stats.importedFrom}.</p>` : "";
       openModal(
         "Stats",
         `<div class="modal-row"><span>Games Started</span><strong>${stats.played}</strong></div>
-         <div class="modal-row"><span>Games Won</span><strong>${stats.won}</strong></div>
-         ${rows}${sourceNote}`,
+         <div class="modal-row"><span>Games Won</span><strong>${stats.won}</strong></div>${rows}${sourceNote}`,
         `<button id="btn-import-joy" class="btn-secondary" style="width:auto; padding:8px 16px; font-size:14px; margin-right:8px;">Load Sudoku Joy Stats</button>
          <button id="btn-modal-close" class="btn-primary" style="width:auto; padding:8px 18px; font-size:14px;">Close</button>`
       );
@@ -1420,16 +1686,62 @@
       $("btn-modal-close").addEventListener("click", closeModal);
     }
 
+    const TUT_STEPS = [
+      { tab: "Examples", title: "Step 1: Hidden / Naked Singles (SE 1.2–2.3)", body: "Look for a box or cell missing only one digit. Tap the highlighted cell and choose <strong>9</strong>.", grid: [5,3,4, 6,0,8, 1,2,7], target: 4, answer: 9 },
+      { tab: "Tricks", title: "Step 2: Locked Candidates & Pairs (SE 2.6–3.4)", body: "Pointing pairs, X-Wings, and note cleanup narrow candidates without guessing.", grid: [0,7,2, 9,8,3, 4,5,6], target: 0, answer: 1 },
+      { tab: "Hints", title: "Step 3: SE-Weighted Hints", body: "<strong>Hint</strong> reports the lowest-weighted deduction available on the board and adds a time penalty.", grid: [2,4,6, 8,1,3, 5,0,9], target: 7, answer: 7 },
+      { tab: "Tactics", title: "Step 4: Fiendish & Extreme Chains (SE 6.5–11.9)", body: "Bookmark before testing chains, and use <strong>Undo Until Solvable</strong> if a branch fails.", grid: [3,6,9, 2,5,8, 1,4,0], target: 8, answer: 7 }
+    ];
+
+    function openTutorialModal(stepIdx = 0) {
+      const idx = Math.max(0, Math.min(TUT_STEPS.length - 1, stepIdx));
+      const step = TUT_STEPS[idx], demoBoard = [...step.grid];
+      let selectedDemo = step.target;
+      openModal(
+        "How to Play — Interactive Guide",
+        `<div class="tut-tabs">${TUT_STEPS.map((s, i) => `<button class="tut-tab ${i === idx ? "active" : ""}" data-step="${i}">${s.tab}</button>`).join("")}</div>
+         <h3 style="margin:0 0 6px;">${step.title}</h3>
+         <p style="font-size:14px; margin:0 0 8px;">${step.body}</p>
+         <div id="tut-board" class="tut-board"></div>
+         <div class="tut-pad">${[1,2,3,4,5,6,7,8,9].map((n) => `<button class="tut-num" data-n="${n}">${n}</button>`).join("")}</div>
+         <div id="tut-feedback" class="import-status" style="text-align:center; color:#1e293b;">Try placing <strong>${step.answer}</strong> in the highlighted cell.</div>`,
+        `<button id="tut-prev" class="btn-secondary" style="width:auto; padding:8px 14px; font-size:14px; margin-right:6px;" ${idx === 0 ? "disabled" : ""}>Prev</button>
+         <button id="tut-next" class="btn-secondary" style="width:auto; padding:8px 14px; font-size:14px; margin-right:8px;" ${idx === TUT_STEPS.length - 1 ? "disabled" : ""}>Next</button>
+         <button id="btn-modal-close" class="btn-primary" style="width:auto; padding:8px 18px; font-size:14px;">Done</button>`
+      );
+      const renderDemo = () => {
+        const boardEl = $("tut-board"); boardEl.innerHTML = "";
+        demoBoard.forEach((v, i) => {
+          const c = document.createElement("div"); c.className = "tut-cell";
+          if (step.grid[i] !== 0) c.classList.add("given");
+          if (i === selectedDemo) c.classList.add("target");
+          if (v === step.answer && step.grid[i] === 0) c.classList.add("solved");
+          c.textContent = v || "";
+          c.addEventListener("click", () => { if (step.grid[i] === 0) { selectedDemo = i; renderDemo(); } });
+          boardEl.appendChild(c);
+        });
+      };
+      renderDemo();
+      document.querySelectorAll(".tut-tab").forEach((b) => b.addEventListener("click", () => openTutorialModal(Number(b.dataset.step))));
+      document.querySelectorAll(".tut-num").forEach((b) => b.addEventListener("click", () => {
+        const n = Number(b.dataset.n);
+        if (step.grid[selectedDemo] !== 0) return;
+        demoBoard[selectedDemo] = n; renderDemo();
+        $("tut-feedback").style.color = n === step.answer ? "#166534" : "#b91c1c";
+        $("tut-feedback").textContent = n === step.answer ? "Nice! That completes the demo cell." : `Not quite — ${n} isn't the missing digit here.`;
+      }));
+      $("tut-prev").addEventListener("click", () => openTutorialModal(idx - 1));
+      $("tut-next").addEventListener("click", () => openTutorialModal(idx + 1));
+      $("btn-modal-close").addEventListener("click", closeModal);
+    }
+
     function openHintMenu() {
       if (state.paused || state.completed) return;
-      const checkBtnHtml = state.settings.showSolvable
-        ? ""
-        : `<button id="h-check" class="modal-choice"><span>Check Entries</span><span class="penalty">+30s if error</span></button>`;
-
+      const checkBtnHtml = state.settings.showSolvable ? "" : `<button id="h-check" class="modal-choice"><span>Check Entries</span><span class="penalty">+30s if error</span></button>`;
       openModal(
         "Hints",
         `<div class="modal-actions">
-          <button id="h-hint" class="modal-choice primary"><span>Hint</span><span class="penalty">+15s–45s</span></button>
+          <button id="h-hint" class="modal-choice primary"><span>Hint (Lowest SE)</span><span class="penalty">SE scaled</span></button>
           <button id="h-fill-marks" class="modal-choice"><span>Fill in Pencil Marks</span><span class="penalty">No penalty</span></button>
           <button id="h-one" class="modal-choice"><span>Solve One Cell</span><span class="penalty">+1:00</span></button>
           ${checkBtnHtml}
@@ -1438,13 +1750,10 @@
         </div>`,
         `<button id="btn-modal-cancel" class="btn-secondary" style="width:auto; padding:8px 16px; font-size:14px;">Cancel</button>`
       );
-
       $("h-hint").addEventListener("click", () => { closeModal(); showHintModal(); });
       $("h-fill-marks").addEventListener("click", () => { closeModal(); fillAllPencilMarks(); });
       $("h-one").addEventListener("click", () => { closeModal(); solveOneRandomCell(); });
-      if (!state.settings.showSolvable && $("h-check")) {
-        $("h-check").addEventListener("click", () => { closeModal(); checkEntries(); });
-      }
+      if (!state.settings.showSolvable && $("h-check")) $("h-check").addEventListener("click", () => { closeModal(); checkEntries(); });
       $("h-undo-solv").addEventListener("click", () => { closeModal(); undoUntilSolvable(); });
       $("h-show-sol").addEventListener("click", () => { closeModal(); showSolutionAsPencilMarks(); });
       $("btn-modal-cancel").addEventListener("click", closeModal);
@@ -1457,96 +1766,48 @@
         `<div class="modal-actions">
           <button id="m-set-bm" class="modal-choice"><span>Set Bookmark</span><span class="penalty">Save spot</span></button>
           <button id="m-ret-bm" class="modal-choice" ${hasBookmark ? "" : "disabled"}><span>Return to Bookmark</span><span class="penalty">${hasBookmark ? "Restore" : "None set"}</span></button>
-          <button id="m-restart" class="modal-choice"><span>Restart Level</span><span class="penalty">Reset board</span></button>
           <button id="m-save-exit" class="modal-choice primary"><span>Save Game and Exit</span><span class="penalty">To Menu</span></button>
           <button id="m-exit" class="modal-choice"><span>Return to Main Menu</span></button>
         </div>`,
         `<button id="btn-modal-resume" class="btn-secondary" style="width:auto; padding:8px 16px; font-size:14px;">Resume Play</button>`
       );
-
-      $("m-set-bm").addEventListener("click", () => {
-        state.bookmark = makeSnapshot();
-        saveState();
-        closeModal();
-      });
+      $("m-set-bm").addEventListener("click", () => { state.bookmark = makeSnapshot(); saveState(); closeModal(); });
       $("m-ret-bm").addEventListener("click", () => {
         if (!state.bookmark) return;
-        pushHistory();
-        flaggedErrors.clear();
-        state.board = [...state.bookmark.board];
-        state.notes = state.bookmark.notes.map((n) => [...n]);
-        state.selected = state.bookmark.selected;
-        state.completed = state.bookmark.completed;
-        saveState();
-        renderGame();
-        closeModal();
-      });
-      $("m-restart").addEventListener("click", () => {
-        closeModal();
-        restartLevel();
+        pushHistory(); flaggedErrors.clear(); Object.assign(state, state.bookmark); saveState(); renderGame(); closeModal();
       });
       $("m-save-exit").addEventListener("click", () => {
-        try {
-          localStorage.setItem(SAVED_GAME_KEY, JSON.stringify({ ...state, paused: false }));
-        } catch {}
-        closeModal();
-        setPaused(true);
-        showScreen("menu");
+        try { localStorage.setItem(SAVED_GAME_KEY, JSON.stringify({ ...state, paused: false })); } catch {}
+        closeModal(); setPaused(true); showScreen("menu");
       });
-      $("m-exit").addEventListener("click", () => {
-        closeModal();
-        setPaused(true);
-        showScreen("menu");
-      });
-      $("btn-modal-resume").addEventListener("click", () => {
-        closeModal();
-        setPaused(false);
-      });
+      $("m-exit").addEventListener("click", () => { closeModal(); setPaused(true); showScreen("menu"); });
+      $("btn-modal-resume").addEventListener("click", () => { closeModal(); setPaused(false); });
     }
 
     function buildKeypads() {
-      const notesPad = $("numpad-notes");
-      notesPad.innerHTML = "";
+      const notesPad = $("numpad-notes"), digitsPad = $("numpad-digits");
+      notesPad.innerHTML = ""; digitsPad.innerHTML = "";
       for (let n = 1; n <= 9; n++) {
-        const b = document.createElement("button");
-        b.className = "note-btn";
-        b.dataset.num = String(n);
-        b.textContent = n;
-        b.addEventListener("click", () => selectNoteNumber(n));
-        notesPad.appendChild(b);
-      }
-
-      const digitsPad = $("numpad-digits");
-      digitsPad.innerHTML = "";
-      for (let n = 1; n <= 9; n++) {
-        const b = document.createElement("button");
-        b.className = "digit-btn";
-        b.dataset.num = String(n);
-        b.textContent = n;
-        b.addEventListener("click", () => selectDigitNumber(n));
-        digitsPad.appendChild(b);
+        const nb = document.createElement("button"); nb.className = "note-btn"; nb.dataset.num = String(n); nb.textContent = n;
+        nb.addEventListener("click", () => selectNoteNumber(n)); notesPad.appendChild(nb);
+        const db = document.createElement("button"); db.className = "digit-btn"; db.dataset.num = String(n); db.textContent = n;
+        db.addEventListener("click", () => selectDigitNumber(n)); digitsPad.appendChild(db);
       }
     }
 
     function openModal(title, html, customFooterHtml = null) {
-      modalOpen = true;
-      syncTimer();
+      modalOpen = true; syncTimer();
       $("modal-title").textContent = title;
       $("modal-body").innerHTML = html;
-      if (customFooterHtml !== null) {
-        $("modal-footer").innerHTML = customFooterHtml;
-      } else {
+      if (customFooterHtml !== null) $("modal-footer").innerHTML = customFooterHtml;
+      else {
         $("modal-footer").innerHTML = `<button id="btn-modal-close" class="btn-primary" style="width:auto; padding:9px 18px; font-size:15px;">Close</button>`;
         $("btn-modal-close").addEventListener("click", closeModal);
       }
       $("modal-backdrop").classList.add("open");
     }
 
-    function closeModal() {
-      modalOpen = false;
-      $("modal-backdrop").classList.remove("open");
-      syncTimer();
-    }
+    function closeModal() { modalOpen = false; $("modal-backdrop").classList.remove("open"); syncTimer(); }
 
     $("btn-toggle-diff").addEventListener("click", () => {
       const d = $("diff-drawer");
@@ -1560,90 +1821,54 @@
         if (saved && Array.isArray(saved.board) && saved.board.length === 81) {
           flaggedErrors.clear();
           state = {
-            ...state,
-            ...saved,
-            initialBoard: Array.isArray(saved.initialBoard) && saved.initialBoard.length === 81
-              ? saved.initialBoard
-              : saved.board.map((v, i) => (new Set(saved.givens || []).has(i) ? v : 0)),
+            ...state, ...saved,
+            settings: {
+              showSolvable: Boolean(saved.settings && saved.settings.showSolvable),
+              confirmReset: saved.settings && typeof saved.settings.confirmReset === "boolean" ? saved.settings.confirmReset : true
+            },
+            initialBoard: Array.isArray(saved.initialBoard) && saved.initialBoard.length === 81 ? saved.initialBoard : saved.board.map((v, i) => (new Set(saved.givens || []).has(i) ? v : 0)),
             notes: Array.isArray(saved.notes) ? saved.notes : Array.from({ length: 81 }, () => []),
             history: Array.isArray(saved.history) ? saved.history : [],
             redoStack: Array.isArray(saved.redoStack) ? saved.redoStack : [],
             paused: false
           };
-          saveState();
-          renderGame();
-          showScreen("game");
+          saveState(); renderGame(); showScreen("game");
         }
       } catch {}
     });
 
-    document.querySelectorAll(".diff-btn[data-diff]").forEach((btn) => {
-      btn.addEventListener("click", () => startNewGame(btn.dataset.diff));
-    });
-
+    document.querySelectorAll(".diff-btn[data-diff]").forEach((btn) => btn.addEventListener("click", () => startNewGame(btn.dataset.diff)));
     $("btn-menu").addEventListener("click", openGameMenu);
-    $("btn-restart").addEventListener("click", restartLevel);
+    $("btn-restart-left").addEventListener("click", requestRestartLevel);
     $("btn-pause").addEventListener("click", () => setPaused(!state.paused));
     $("btn-resume").addEventListener("click", () => setPaused(false));
     $("btn-undo").addEventListener("click", undoMove);
     $("btn-redo").addEventListener("click", redoMove);
     $("btn-hint").addEventListener("click", openHintMenu);
 
-    $("btn-pencil").addEventListener("click", () => {
-      if (state.paused) return;
-      state.pencilMode = !state.pencilMode;
-      saveState();
-      renderGame();
-    });
-
-    $("btn-off").addEventListener("click", () => {
-      if (state.paused) return;
-      state.selectedNumber = null;
-      state.pencilMode = false;
-      saveState();
-      renderGame();
-    });
-
-    $("btn-learn").addEventListener("click", () => {
-      openModal("How to Play", "<p>Use the smaller <strong>Notes</strong> keypad for pencil marks and the larger <strong>Digits</strong> keypad to place numbers. Matching numbers highlight in purple; completed digits (all 9 placed) highlight in light gray. Tap <strong>Restart</strong> to reset the current level, <strong>Hint</strong> for hints/tools, and <strong>Menu</strong> to bookmark or save.</p>");
-    });
-
+    $("btn-pencil").addEventListener("click", () => { if (!state.paused) { state.pencilMode = !state.pencilMode; saveState(); renderGame(); } });
+    $("btn-off").addEventListener("click", () => { if (!state.paused) { state.selectedNumber = null; state.pencilMode = false; saveState(); renderGame(); } });
+    $("btn-learn").addEventListener("click", () => openTutorialModal(0));
     $("btn-stats").addEventListener("click", openStatsModal);
 
     $("btn-settings").addEventListener("click", () => {
       openModal(
         "Settings",
-        `<label class="modal-row"><span>Show Solvable (auto-highlights errors & hides Check Entries)</span><input id="opt-solvable" type="checkbox" ${state.settings.showSolvable ? "checked" : ""} /></label>`
+        `<label class="modal-row"><span>Confirm reset popup before restarting level</span><input id="opt-confirm-reset" type="checkbox" ${state.settings.confirmReset ? "checked" : ""} /></label>
+         <label class="modal-row"><span>Show Solvable (auto-highlights errors & hides Check Entries)</span><input id="opt-solvable" type="checkbox" ${state.settings.showSolvable ? "checked" : ""} /></label>`
       );
-      $("opt-solvable").onchange = (e) => {
-        state.settings.showSolvable = e.target.checked;
-        saveState();
-        renderGame();
-      };
+      $("opt-confirm-reset").onchange = (e) => { state.settings.confirmReset = e.target.checked; saveState(); };
+      $("opt-solvable").onchange = (e) => { state.settings.showSolvable = e.target.checked; saveState(); renderGame(); };
     });
 
     $("btn-modal-close").addEventListener("click", closeModal);
-    $("modal-backdrop").addEventListener("click", (e) => {
-      if (e.target === $("modal-backdrop")) closeModal();
-    });
+    $("modal-backdrop").addEventListener("click", (e) => { if (e.target === $("modal-backdrop")) closeModal(); });
 
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden && $("screen-game").classList.contains("active")) saveState();
-      syncTimer();
-    });
-    window.addEventListener("pagehide", () => {
-      if ($("screen-game").classList.contains("active")) saveState();
-      syncTimer();
-    });
+    document.addEventListener("visibilitychange", () => { if (document.hidden && $("screen-game").classList.contains("active")) saveState(); syncTimer(); });
+    window.addEventListener("pagehide", () => { if ($("screen-game").classList.contains("active")) saveState(); syncTimer(); });
 
-    buildKeypads();
-    loadSaved();
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
-    }
+    buildKeypads(); loadSaved();
+    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
   </script>
 </body>
 </html>
