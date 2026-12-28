@@ -19,6 +19,8 @@
       --cell-solid-alt: #899bb2;
       --cell-match: #9333ea;
       --cell-match-ink: #ffffff;
+      --cell-complete: #cbd5e1;
+      --cell-complete-ink: #1e293b;
       --cell-selected: #bae6fd;
       --cell-selected-ring: #0284c7;
       --cell-error: #b91c1c;
@@ -289,6 +291,13 @@
     .cell.box-right { border-right: 3px solid var(--grid-frame); }
     .cell.box-bottom { border-bottom: 3px solid var(--grid-frame); }
 
+    .cell.completed-num {
+      background: var(--cell-complete);
+      color: var(--cell-complete-ink);
+      text-shadow: none;
+      font-weight: 700;
+    }
+
     .cell.matched-num {
       background: var(--cell-match);
       color: var(--cell-match-ink);
@@ -325,6 +334,7 @@
     }
 
     .cell.matched-num .notes-grid { color: #ffffff; }
+    .cell.completed-num .notes-grid,
     .cell.selected .notes-grid { color: #0f172a; text-shadow: none; }
 
     .notes-grid span {
@@ -396,10 +406,17 @@
       justify-content: center;
     }
 
+    .note-btn.done-num {
+      background: var(--cell-complete);
+      color: var(--cell-complete-ink);
+      opacity: 0.75;
+    }
+
     .note-btn.selected-num {
       background: var(--pill-active);
       color: #ffffff;
       border-color: #111827;
+      opacity: 1;
     }
 
     .digit-btn {
@@ -417,10 +434,17 @@
       justify-content: center;
     }
 
+    .digit-btn.done-num {
+      background: var(--cell-complete);
+      color: var(--cell-complete-ink);
+      opacity: 0.75;
+    }
+
     .digit-btn.selected-num {
       background: var(--pill-active);
       color: #ffffff;
       border-color: #111827;
+      opacity: 1;
     }
 
     .action-grid-2 {
@@ -467,7 +491,7 @@
     .modal-backdrop.open { display: flex; }
 
     .modal-card {
-      width: min(500px, 94vw);
+      width: min(520px, 94vw);
       max-height: 82vh;
       overflow-y: auto;
       background: #f8fafc;
@@ -526,6 +550,27 @@
       cursor: default;
     }
 
+    .import-box {
+      width: 100%;
+      min-height: 92px;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1.5px solid #334155;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: #0f172a;
+      background: #ffffff;
+      user-select: text;
+    }
+
+    .import-status {
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #166534;
+    }
+
     @media (orientation: portrait) {
       .menu-stage { flex-direction: column; justify-content: center; }
       .game-layout { flex-direction: column; }
@@ -578,6 +623,7 @@
           <span id="label-diff" class="diff-label">Difficult</span>
           <span id="label-timer" class="timer-label">Time: 0:00</span>
           <div class="header-actions">
+            <button id="btn-restart" class="mini-ctrl">Restart</button>
             <button id="btn-pause" class="mini-ctrl">Pause</button>
           </div>
         </div>
@@ -630,7 +676,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "spma_state_v8";
+    const STORAGE_KEY = "spma_state_v9";
     const SAVED_GAME_KEY = "spma_saved_game_v1";
     const STATS_KEY = "spma_stats_v1";
 
@@ -652,6 +698,7 @@
       difficulty: "Difficult",
       solution: [...BASE_SOLUTION],
       givens: [],
+      initialBoard: Array(81).fill(0),
       board: Array(81).fill(0),
       notes: Array.from({ length: 81 }, () => []),
       history: [],
@@ -666,7 +713,7 @@
       settings: { showSolvable: false }
     };
 
-    let stats = { played: 0, won: 0, bestTimes: {} };
+    let stats = { played: 0, won: 0, bestTimes: {}, importedFrom: null };
     let timerId = null;
     let modalOpen = false;
     let flaggedErrors = new Set();
@@ -739,12 +786,15 @@
     function loadSaved() {
       try {
         const s = JSON.parse(localStorage.getItem(STATS_KEY) || "null");
-        if (s && typeof s === "object") stats = { ...stats, ...s };
+        if (s && typeof s === "object") stats = { ...stats, ...s, bestTimes: { ...(s.bestTimes || {}) } };
         const st = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
         if (st && Array.isArray(st.board) && st.board.length === 81) {
           state = {
             ...state,
             ...st,
+            initialBoard: Array.isArray(st.initialBoard) && st.initialBoard.length === 81
+              ? st.initialBoard
+              : st.board.map((v, i) => (new Set(st.givens || []).has(i) ? v : 0)),
             notes: Array.isArray(st.notes) && st.notes.length === 81 ? st.notes : Array.from({ length: 81 }, () => []),
             history: Array.isArray(st.history) ? st.history : [],
             redoStack: Array.isArray(st.redoStack) ? st.redoStack : [],
@@ -778,6 +828,19 @@
         if (boardArr[i] !== 0 && boardArr[i] !== state.solution[i]) return false;
       }
       return true;
+    }
+
+    function getCompletedNumbers() {
+      const counts = Array(10).fill(0);
+      for (let i = 0; i < 81; i++) {
+        const v = state.board[i];
+        if (v >= 1 && v <= 9 && v === state.solution[i]) counts[v] += 1;
+      }
+      const done = new Set();
+      for (let n = 1; n <= 9; n++) {
+        if (counts[n] === 9) done.add(n);
+      }
+      return done;
     }
 
     function canRunTimer() {
@@ -829,7 +892,8 @@
       state.difficulty = difficulty;
       state.solution = puzzle.solution;
       state.givens = puzzle.givens;
-      state.board = puzzle.board;
+      state.initialBoard = [...puzzle.board];
+      state.board = [...puzzle.board];
       state.notes = Array.from({ length: 81 }, () => []);
       state.history = [];
       state.redoStack = [];
@@ -846,8 +910,29 @@
       showScreen("game");
     }
 
+    function restartLevel() {
+      flaggedErrors.clear();
+      state.board = state.initialBoard.length === 81
+        ? [...state.initialBoard]
+        : state.board.map((v, i) => (new Set(state.givens).has(i) ? v : 0));
+      state.notes = Array.from({ length: 81 }, () => []);
+      state.history = [];
+      state.redoStack = [];
+      state.bookmark = null;
+      state.selected = state.givens[0] || 0;
+      state.selectedNumber = null;
+      state.pencilMode = false;
+      state.paused = false;
+      state.seconds = 0;
+      state.completed = false;
+      saveState();
+      renderGame();
+      syncTimer();
+    }
+
     function renderGame() {
       const givenSet = new Set(state.givens);
+      const completedNums = getCompletedNumbers();
       const sel = state.selected;
       const highlightValue = state.selectedNumber !== null ? state.selectedNumber : state.board[sel];
 
@@ -867,10 +952,14 @@
       $("btn-pause").textContent = state.paused ? "Resume" : "Pause";
 
       document.querySelectorAll(".note-btn").forEach((btn) => {
-        btn.classList.toggle("selected-num", state.pencilMode && state.selectedNumber === Number(btn.dataset.num));
+        const n = Number(btn.dataset.num);
+        btn.classList.toggle("done-num", completedNums.has(n));
+        btn.classList.toggle("selected-num", state.pencilMode && state.selectedNumber === n);
       });
       document.querySelectorAll(".digit-btn").forEach((btn) => {
-        btn.classList.toggle("selected-num", !state.pencilMode && state.selectedNumber === Number(btn.dataset.num));
+        const n = Number(btn.dataset.num);
+        btn.classList.toggle("done-num", completedNums.has(n));
+        btn.classList.toggle("selected-num", !state.pencilMode && state.selectedNumber === n);
       });
 
       const grid = $("board-grid");
@@ -888,6 +977,7 @@
         const val = state.board[i];
         const isGiven = givenSet.has(i);
 
+        if (val && completedNums.has(val)) cell.classList.add("completed-num");
         if (highlightValue && val === highlightValue) cell.classList.add("matched-num");
         if (i === sel) cell.classList.add("selected");
 
@@ -1032,20 +1122,14 @@
       for (let i = 0; i < 9; i++) {
         const rowIdx = r * 9 + i;
         const colIdx = i * 9 + c;
-        if (state.notes[rowIdx].length) {
-          state.notes[rowIdx] = state.notes[rowIdx].filter((n) => n !== num);
-        }
-        if (state.notes[colIdx].length) {
-          state.notes[colIdx] = state.notes[colIdx].filter((n) => n !== num);
-        }
+        if (state.notes[rowIdx].length) state.notes[rowIdx] = state.notes[rowIdx].filter((n) => n !== num);
+        if (state.notes[colIdx].length) state.notes[colIdx] = state.notes[colIdx].filter((n) => n !== num);
       }
 
       for (let dr = 0; dr < 3; dr++) {
         for (let dc = 0; dc < 3; dc++) {
           const boxIdx = (boxR + dr) * 9 + (boxC + dc);
-          if (state.notes[boxIdx].length) {
-            state.notes[boxIdx] = state.notes[boxIdx].filter((n) => n !== num);
-          }
+          if (state.notes[boxIdx].length) state.notes[boxIdx] = state.notes[boxIdx].filter((n) => n !== num);
         }
       }
     }
@@ -1220,6 +1304,122 @@
       renderGame();
     }
 
+    function parseDurationToSeconds(val) {
+      if (typeof val === "number" && Number.isFinite(val) && val >= 0) return Math.round(val);
+      if (typeof val === "string") {
+        const parts = val.trim().split(":").map(Number);
+        if (parts.length === 2 && parts.every(Number.isFinite)) return parts[0] * 60 + parts[1];
+        if (parts.length === 3 && parts.every(Number.isFinite)) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+      }
+      return null;
+    }
+
+    function normalizeDifficultyKey(raw) {
+      const k = String(raw || "").trim().toLowerCase();
+      if (k === "easy") return "Easy";
+      if (k === "medium") return "Medium";
+      if (k === "difficult" || k === "hard") return "Difficult";
+      if (k === "expert") return "Expert";
+      return null;
+    }
+
+    function mergeSudokuJoyStats(rawText) {
+      const trimmed = String(rawText || "").trim();
+      if (!trimmed) throw new Error("Paste Sudoku Joy JSON or CSV stats, or choose a file.");
+
+      let playedAdd = 0;
+      let wonAdd = 0;
+      const importedBest = {};
+
+      if (trimmed.startsWith("{")) {
+        const data = JSON.parse(trimmed);
+        playedAdd = Number(data.played ?? data.gamesPlayed ?? data.started ?? 0) || 0;
+        wonAdd = Number(data.won ?? data.gamesWon ?? data.solved ?? 0) || 0;
+        const bestObj = data.bestTimes || data.best || data.records || {};
+        for (const [k, v] of Object.entries(bestObj)) {
+          const diff = normalizeDifficultyKey(k);
+          const sec = parseDurationToSeconds(v);
+          if (diff && sec !== null && sec > 0) importedBest[diff] = sec;
+        }
+      } else {
+        // Simple CSV/line format: Difficulty,Played,Won,BestSeconds (or MM:SS)
+        for (const line of trimmed.split(/\r?\n/)) {
+          const cols = line.split(/[,\t]/).map((s) => s.trim());
+          if (cols.length < 2) continue;
+          const diff = normalizeDifficultyKey(cols[0]);
+          if (!diff) continue;
+          const p = Number(cols[1]) || 0;
+          const w = Number(cols[2]) || 0;
+          const sec = parseDurationToSeconds(cols[3]);
+          playedAdd += p;
+          wonAdd += w;
+          if (sec !== null && sec > 0) importedBest[diff] = sec;
+        }
+      }
+
+      stats.played = (Number(stats.played) || 0) + playedAdd;
+      stats.won = (Number(stats.won) || 0) + wonAdd;
+      for (const [diff, sec] of Object.entries(importedBest)) {
+        const prev = stats.bestTimes[diff];
+        if (!prev || sec < prev) stats.bestTimes[diff] = sec;
+      }
+      stats.importedFrom = "Sudoku Joy";
+      saveState();
+      return { playedAdd, wonAdd, bestCount: Object.keys(importedBest).length };
+    }
+
+    function openImportSudokuJoyModal() {
+      openModal(
+        "Import Sudoku Joy Stats",
+        `<p style="font-size:14px; margin:0 0 8px;">Load a Sudoku Joy export file or paste JSON/CSV stats below. Your totals will merge and keep updating as you play here.</p>
+         <input id="joy-file" type="file" accept=".json,.txt,.csv,application/json,text/plain" />
+         <textarea id="joy-text" class="import-box" placeholder='{"played":12,"won":9,"bestTimes":{"Easy":145,"Difficult":410}}'></textarea>
+         <div id="joy-status" class="import-status"></div>`,
+        `<button id="btn-joy-apply" class="btn-primary" style="width:auto; padding:8px 16px; font-size:14px; margin-right:8px;">Load & Merge</button>
+         <button id="btn-joy-back" class="btn-secondary" style="width:auto; padding:8px 16px; font-size:14px;">Back to Stats</button>`
+      );
+
+      $("joy-file").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => { $("joy-text").value = String(reader.result || ""); };
+        reader.readAsText(file);
+      });
+
+      $("btn-joy-apply").addEventListener("click", () => {
+        try {
+          const res = mergeSudokuJoyStats($("joy-text").value);
+          $("joy-status").style.color = "#166534";
+          $("joy-status").textContent = `Merged +${res.playedAdd} played, +${res.wonAdd} won, ${res.bestCount} best time(s).`;
+        } catch (err) {
+          $("joy-status").style.color = "#b91c1c";
+          $("joy-status").textContent = err.message || "Could not parse Sudoku Joy stats.";
+        }
+      });
+
+      $("btn-joy-back").addEventListener("click", openStatsModal);
+    }
+
+    function openStatsModal() {
+      const rows = ["Easy", "Medium", "Difficult", "Expert"]
+        .map((d) => `<div class="modal-row"><span>${d} Best</span><strong>${stats.bestTimes[d] ? formatClock(stats.bestTimes[d]) : "--:--"}</strong></div>`)
+        .join("");
+      const sourceNote = stats.importedFrom
+        ? `<p style="font-size:12px; color:#475569; margin:8px 0 0;">Includes merged data from ${stats.importedFrom}.</p>`
+        : "";
+      openModal(
+        "Stats",
+        `<div class="modal-row"><span>Games Started</span><strong>${stats.played}</strong></div>
+         <div class="modal-row"><span>Games Won</span><strong>${stats.won}</strong></div>
+         ${rows}${sourceNote}`,
+        `<button id="btn-import-joy" class="btn-secondary" style="width:auto; padding:8px 16px; font-size:14px; margin-right:8px;">Load Sudoku Joy Stats</button>
+         <button id="btn-modal-close" class="btn-primary" style="width:auto; padding:8px 18px; font-size:14px;">Close</button>`
+      );
+      $("btn-import-joy").addEventListener("click", openImportSudokuJoyModal);
+      $("btn-modal-close").addEventListener("click", closeModal);
+    }
+
     function openHintMenu() {
       if (state.paused || state.completed) return;
       const checkBtnHtml = state.settings.showSolvable
@@ -1257,6 +1457,7 @@
         `<div class="modal-actions">
           <button id="m-set-bm" class="modal-choice"><span>Set Bookmark</span><span class="penalty">Save spot</span></button>
           <button id="m-ret-bm" class="modal-choice" ${hasBookmark ? "" : "disabled"}><span>Return to Bookmark</span><span class="penalty">${hasBookmark ? "Restore" : "None set"}</span></button>
+          <button id="m-restart" class="modal-choice"><span>Restart Level</span><span class="penalty">Reset board</span></button>
           <button id="m-save-exit" class="modal-choice primary"><span>Save Game and Exit</span><span class="penalty">To Menu</span></button>
           <button id="m-exit" class="modal-choice"><span>Return to Main Menu</span></button>
         </div>`,
@@ -1279,6 +1480,10 @@
         saveState();
         renderGame();
         closeModal();
+      });
+      $("m-restart").addEventListener("click", () => {
+        closeModal();
+        restartLevel();
       });
       $("m-save-exit").addEventListener("click", () => {
         try {
@@ -1357,6 +1562,9 @@
           state = {
             ...state,
             ...saved,
+            initialBoard: Array.isArray(saved.initialBoard) && saved.initialBoard.length === 81
+              ? saved.initialBoard
+              : saved.board.map((v, i) => (new Set(saved.givens || []).has(i) ? v : 0)),
             notes: Array.isArray(saved.notes) ? saved.notes : Array.from({ length: 81 }, () => []),
             history: Array.isArray(saved.history) ? saved.history : [],
             redoStack: Array.isArray(saved.redoStack) ? saved.redoStack : [],
@@ -1374,6 +1582,7 @@
     });
 
     $("btn-menu").addEventListener("click", openGameMenu);
+    $("btn-restart").addEventListener("click", restartLevel);
     $("btn-pause").addEventListener("click", () => setPaused(!state.paused));
     $("btn-resume").addEventListener("click", () => setPaused(false));
     $("btn-undo").addEventListener("click", undoMove);
@@ -1396,15 +1605,10 @@
     });
 
     $("btn-learn").addEventListener("click", () => {
-      openModal("How to Play", "<p>Use the smaller <strong>Notes</strong> keypad for pencil marks and the larger <strong>Digits</strong> keypad to place numbers. Matching numbers highlight in purple. Tap <strong>Hint</strong> for hints, pencil marks, checking entries, solving one cell, undoing until solvable, or viewing the solution. Tap <strong>Menu</strong> to bookmark or save your game.</p>");
+      openModal("How to Play", "<p>Use the smaller <strong>Notes</strong> keypad for pencil marks and the larger <strong>Digits</strong> keypad to place numbers. Matching numbers highlight in purple; completed digits (all 9 placed) highlight in light gray. Tap <strong>Restart</strong> to reset the current level, <strong>Hint</strong> for hints/tools, and <strong>Menu</strong> to bookmark or save.</p>");
     });
 
-    $("btn-stats").addEventListener("click", () => {
-      const rows = ["Easy", "Medium", "Difficult", "Expert"]
-        .map((d) => `<div class="modal-row"><span>${d} Best</span><strong>${stats.bestTimes[d] ? formatClock(stats.bestTimes[d]) : "--:--"}</strong></div>`)
-        .join("");
-      openModal("Stats", `<div class="modal-row"><span>Games Started</span><strong>${stats.played}</strong></div><div class="modal-row"><span>Games Won</span><strong>${stats.won}</strong></div>${rows}`);
-    });
+    $("btn-stats").addEventListener("click", openStatsModal);
 
     $("btn-settings").addEventListener("click", () => {
       openModal(
@@ -1424,15 +1628,11 @@
     });
 
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden && $("screen-game").classList.contains("active")) {
-        saveState();
-      }
+      if (document.hidden && $("screen-game").classList.contains("active")) saveState();
       syncTimer();
     });
     window.addEventListener("pagehide", () => {
-      if ($("screen-game").classList.contains("active")) {
-        saveState();
-      }
+      if ($("screen-game").classList.contains("active")) saveState();
       syncTimer();
     });
 
